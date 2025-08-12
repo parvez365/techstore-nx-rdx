@@ -1,2 +1,12 @@
 @import "tailwindcss";
 
+@theme {
+
+  /* Custom Color */
+  --color-primary: #000000;
+  --color-secondary: #0156FF;
+  --color-borderTone: #CACDD8;
+
+ /* Drop Shadow */
+  --drop-shadow-mk: 0 5px 5px #CACDD8;
+}

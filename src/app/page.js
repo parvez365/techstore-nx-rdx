@@ -1,13 +1,11 @@
-import Container from "@/components/layer/Container";
-import Top_header from "@/components/Top_header";
+import Header from "@/components/header/Header";
+import Navbar from "@/components/navbar/Navbar";
 
 export default function Home() {
   return (
     <div>
-      <Top_header />
-      <Container>
-        <div>menu</div>
-      </Container>
+      <Header />
+      <Navbar />
     </div>
   );
 }
