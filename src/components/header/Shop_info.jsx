@@ -1,18 +1,16 @@
 import React from "react";
+import Image from "next/image";
 import clock from "@/assets/icons/clock.png";
 import location from "@/assets/icons/location.png";
-import Image from "next/image";
 
 const Shop_info = () => {
   return (
-    <div className="text-start">
+    <div className="w-72 py-5 text-start border-1 border-borderTone drop-shadow-mk bg-white absolute left-30 top-6 translate-y-1.5 z-30">
       <div className="shape w-3 h-3 rounded-sm border-t-1 border-l-1 border-borderTone bg-white rotate-45 absolute left-15.5 -top-1.5"></div>
       <div className="time px-4 pb-5 flex border-b-2 border-borderTone">
         <Image src={clock} alt="clock icon" className="w-8.75 h-8.75"/>
         <div className="ml-2">
-          <p className="mt-0.5 mb-2.5 font-medium text-sm leading-6 text-black">
-            We are open :
-          </p>
+          <p className="mt-0.5 mb-2.5 font-medium text-sm leading-6 text-black"> We are open : </p>
           <h3 className="font-semibold text-sm">
             Mon-Thu: <span className="ml-1 text-black">9:00 AM - 5:30 PM</span>
           </h3>

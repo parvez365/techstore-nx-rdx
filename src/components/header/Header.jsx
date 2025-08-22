@@ -1,13 +1,34 @@
 "use client"
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import {
+        FaAngleDown, 
+        FaFacebookSquare, 
+        FaInstagramSquare
+      } from "react-icons/fa";
+
 import Container from "../layer/Container";
 import Flex from "../layer/Flex";
-import Link from "next/link";
-import {FaAngleDown, FaFacebookSquare, FaInstagramSquare} from "react-icons/fa";
+
 import Shop_info from "./Shop_info";
 
 const Header = () => {
-  const [showInfo, setShowInfo] = useState(false)
+  const [shopInfo, setShopInfo] = useState(false);
+
+  const shopInfoRef = useRef(null);
+
+  useEffect(() => {
+    const handleClose = function (e) {
+      if (shopInfoRef.current && !shopInfoRef.current.contains(e.target)) {
+        setShopInfo(false)
+      }
+    }
+    document.addEventListener("click", handleClose);
+    return () =>{
+      document.removeEventListener("click", handleClose);
+    }
+  },[])
+
   return (
     <div className="bg-[#020202]">
       <Container className="py-3">
@@ -15,13 +36,9 @@ const Header = () => {
           <div className="relative">
             <h4 className="flex items-center gap-1.5 font-semibold text-xs text-[#A2A6B0]">
               Mon-Thu : <span className="text-white">9:00 AM - 5:30 PM</span>
-              <button onClick={()=>(setShowInfo(!showInfo))} >
+              <button onClick={()=>(setShopInfo(!shopInfo))} ref={shopInfoRef}>
                 <FaAngleDown className="text-sm text-white cursor-pointer" />
-                { showInfo &&(
-                  <div className='w-72 py-5 border-1 border-borderTone drop-shadow-mk bg-white absolute left-30 top-6 translate-y-1.5 z-30'>
-                    <Shop_info />
-                  </div>
-                )}
+                { shopInfo && <Shop_info /> }
               </button>
             </h4>
           </div>

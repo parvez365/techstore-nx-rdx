@@ -1,5 +1,7 @@
 import "./globals.css";
 import { Poppins } from "next/font/google";
+import Header from "@/components/header/Header";
+import Navbar from "@/components/navbar/Navbar";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -15,6 +17,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${poppins.className}  antialiased`}>
+        <Header />
+        <Navbar />
         {children}
       </body>
     </html>

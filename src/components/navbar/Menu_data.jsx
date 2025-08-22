@@ -3,14 +3,14 @@ export default [
     id: 1,
     name: "Laptops",
     path: "/laptops",
-    megaMenuList: [
-      "Everyday Use Notebooks",
-      "MSI Workstation Series",
-      "MSI Prestige Series",
-      "Gaming Notebooks",
-      "Tablets And Pads",
-      "Netbooks",
-      "Infinity Gaming Notebooks",
+    hoveredMenuList: [
+      {id: 101, name: "Everyday Use Notebooks", path: "/notebooks"},
+      {id: 102, name: "MSI Workstation Series", path: "/msi-workstation"},
+      {id: 103, name: "MSI Prestige Series", path: "/msi-prestige"},
+      {id: 104, name: "Gaming Notebooks", path: "/gaming-notebooks"},
+      {id: 105, name: "Tablets And Pads", path: "/tablets-pads"},
+      {id: 106, name: "Netbooks", path: "/netbooks"},
+      {id: 107, name: "Infinity Gaming Notebooks", path: "/infinity-notebooks"}
     ],
   },
   { id: 2, name: "Desktop PCs", path: "/desktops" },
