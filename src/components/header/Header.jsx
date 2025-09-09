@@ -43,7 +43,7 @@ const Header = () => {
             </h4>
           </div>
           <Flex className="items-center justify-center gap-1.5">
-            <p className="font-semibold text-xs text-[#ACACAC]">Visit our showroom in Equria Keranigonj, Dhaka-1311</p>
+            <p className="font-semibold text-xs text-[#ACACAC]">Visit our showroom in South Keranigonj, Dhaka-1311</p>
             <div className="relative">
               <Link href="/contact" className="font-semibold text-xs text-white">
                 <span className="absolute w-17 h-0.5 rounded-sm bg-white bottom-0 "></span>

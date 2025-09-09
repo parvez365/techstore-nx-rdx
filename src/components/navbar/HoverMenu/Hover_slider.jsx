@@ -21,31 +21,31 @@ const Hover_slider = () => {
     infinite: true,
     autoplay: true,
     speed: 500,
-    slidesToShow: 7,
+    slidesToShow: 6,
     slidesToScroll: 1,
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 5,
-        }
-      },
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 3,
-        }
-      },
-      {
-        breakpoint: 480,
-        settings: {
-          slidesToShow: 2,
-        }
-      }
-    ]
+    // responsive: [
+    //   {
+    //     breakpoint: 1024,
+    //     settings: {
+    //       slidesToShow: 5,
+    //     }
+    //   },
+    //   {
+    //     breakpoint: 768,
+    //     settings: {
+    //       slidesToShow: 3,
+    //     }
+    //   },
+    //   {
+    //     breakpoint: 480,
+    //     settings: {
+    //       slidesToShow: 2,
+    //     }
+    //   }
+    // ]
   };
 
-   const hoverMenuLogo = [
+  const hoverMenuLogo = [
     { id: 1, src: brandLogo_01, href: "/roccat", alt: "Roccat Logo" },
     { id: 2, src: brandLogo_02, href: "/msi", alt: "MSI Logo" },
     { id: 3, src: brandLogo_03, href: "/razer", alt: "Razer Logo" },
@@ -57,15 +57,15 @@ const Hover_slider = () => {
 
   return (
     <>
-        <Slider {...settings}>
-            {hoverMenuLogo.map((item) => (
-                <div key={item.id} className="px-2">
-                    <Link href={item.href} className="w-38.5 h-20 px-4 py-6">
-                        <Image src={item.src} alt={item.alt}  />
-                    </Link>
-                </div>
-            ))}
-        </Slider>
+      <Slider {...settings}>
+        {hoverMenuLogo.map((item) => (
+          <div key={item.id} className="px-2">
+            <Link href={item.href} className="w-38.5 h-20 px-4">
+              <Image src={item.src} alt={item.alt}  />
+            </Link>
+          </div>
+        ))}
+      </Slider>
     </>
   );
 };

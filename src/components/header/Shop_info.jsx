@@ -28,7 +28,7 @@ const Shop_info = () => {
           <h4 className="mt-0.5 mb-1.5 font-medium text-sm leading-6 text-black">
             Address :{" "}
           </h4>
-          <p className="font-semibold text-sm text-black">Equria Keranigonj, Daka-1311</p>
+          <p className="font-semibold text-sm text-black">South Keranigonj, Dhaka-1311</p>
         </div>
       </div>
       <div className="ml-3 mt-5 px-4">

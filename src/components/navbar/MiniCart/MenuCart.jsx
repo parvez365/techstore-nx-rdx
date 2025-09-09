@@ -2,9 +2,10 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-import MenuCart_product from "./MenuCart_product";
-import paypal from "@/assets/icons/paypal.png";
 import Flex from "@/components/layer/Flex";
+import MenuCart_product from "./MenuCart_product";
+
+import paypal from "@/assets/icons/paypal.png";
 
 const Menu_cart = () => {
 
@@ -16,8 +17,8 @@ const Menu_cart = () => {
   const subtotal = cartItems.reduce((sum, item) => sum + item.price, 0);
 
   return (
-    <div className="w-77.5 py-6 border-1 border-borderTone bg-white drop-shadow-mk absolute top-15 -right-2 -translate-y-6 z-10">
-      <div className="shape w-3 h-3 rounded-sm border-t-1 border-l-1 border-borderTone bg-white rotate-45 absolute right-2 -top-1.5"></div>
+    <div className="w-77.5 py-6 border-1 border-borderTone bg-white drop-shadow-mk absolute top-16 -right-4 -translate-y-6 z-10">
+      <div className="shape w-3 h-3 rounded-sm border-t-1 border-l-1 border-borderTone bg-white rotate-45 absolute right-4 -top-1.5"></div>
       <div className="border-b-1 border-borderTone">
         <div className="text-center mb-5">
           <h3 className="my-1.5 font-semibold text-lg leading-7 text-black">
@@ -35,7 +36,7 @@ const Menu_cart = () => {
       </div>
       <div>
         {cartItems.map(item => (
-          <MenuCart_product key={item.id} product={item} />
+          <MenuCart_product key={item.id} product={item} text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" />
         ))}
       </div>
       <div className="">

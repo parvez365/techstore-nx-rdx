@@ -12,3 +12,8 @@
  /* Drop Shadow */
   --drop-shadow-mk: 0 5px 5px #CACDD8;
 }
+
+/* Slick-Slider & customPaging  className */
+.slick-active .active {
+  @apply bg-[#517DD4];
+}

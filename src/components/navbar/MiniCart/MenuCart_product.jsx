@@ -3,11 +3,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 import Flex from '../../layer/Flex';
-import cpu from '@/assets/images/msi_cpu.png';
+
+import cpu from '@/assets/images/msi_Cpu.png';
 import cross from '@/assets/icons/Cross.png';
 import edit from '@/assets/icons/Edit.png';
 
-const Cart_product = () => {
+const Cart_product = ({text}) => {
   return (
     <div className="p-4.5 relative border-b-1 border-borderTone">
       <Flex className="items-center">
@@ -17,7 +18,7 @@ const Cart_product = () => {
         </Link>
         <div className="text-start w-42">
           <h4 className="font-normal text-sm text-black">
-            EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On...
+            {text}
           </h4>
         </div>
       </Flex>

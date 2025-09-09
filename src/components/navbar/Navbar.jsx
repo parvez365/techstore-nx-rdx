@@ -5,13 +5,13 @@ import Image from "next/image";
 
 import { FiSearch, FiShoppingCart } from "react-icons/fi";
 import { IoCloseSharp } from "react-icons/io5";
+import { FaStar } from "react-icons/fa";
 
 import Container from "../layer/Container";
 import Flex from "../layer/Flex";
 
-import Hover_product from "./HoverMenu/Hover_product";
+import Product_item from "../reusable/Product_item";
 import Hover_slider from "./HoverMenu/Hover_slider";
-
 import Menu_cart from "./MiniCart/MenuCart";
 import Menu_search from "./Menu_search";
 import Menu_user from "./Menu_user";
@@ -19,6 +19,13 @@ import Menu_data from "./Menu_data";
 
 import Logo from "@/assets/logo/Logo.png";
 import prvz from "@/assets/images/prvz.png";
+
+import Stock from '@/assets/icons/stock.png';
+import Check from '@/assets/icons/check.png';
+
+import Laptop_01 from '@/assets/images/Laptop_01.png';
+import Cpu_01 from '@/assets/images/Cpu_01.png';
+import Tab_01 from '@/assets/images/Tab_01.png';
 
 const Navbar = () => {
   let navbarMenu = Menu_data;
@@ -50,8 +57,8 @@ const Navbar = () => {
   },[])
 
   return (
-    <nav>
-      <Container className="relative bg-white">
+    <nav className="border-b border-borderTone bg-white">
+      <Container className="relative">
         <Flex className="my-1.5 items-center justify-between">
           <Link href="/" className="px-1 py-2">
             <Image src={Logo} alt="Navbar Logo" />
@@ -60,36 +67,84 @@ const Navbar = () => {
             <ul className="flex items-center justify-between">
               {navbarMenu.map((item) => (
                 <li key={item.id} className="group">
-                  <Link href={item.path} className="mx-1.5 px-1.5 py-5 font-semibold text-sm text-black">
+                  <Link href={item.path} className="mx-1.5 px-1.5 py-6 font-semibold text-sm text-black">
                     {item.name}
                   </Link>
 
-                  {/* Hover Menu Part  */}
-                  {item.hoveredMenuList && 
-                    (<div >
-                      <div className="grid grid-cols-8 grid-rows-7 border-1 border-borderTone drop-shadow-mk group-hover:opacity-100 opacity-0 group-hover:visible invisible absolute top-15 left-0 w-full h-dvh bg-white z-20">
-                        <div className="col-span-2 row-span-5 border-r border-[#cccccc]">
-                          <ul>
-                            {item.hoveredMenuList.map((i) => (
-                              <li key={i.id} className="w-full px-4 py-3 hover:bg-[#F5F7FF] transition-colors cursor-pointer">
-                                <Link href={i.path} className="font-semibold text-sm lgx:text-base text-black">
-                                  {i.name}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div className="col-span-6 row-span-5 lg:px-3 lg:py-6 lgx:px-6 lgx:py-5">
-                          <Hover_product />
-                        </div>
+                  {/* Hover Menu Part Start  */}
+                  {item.hoverMenuList && (
+                    <div className="grid grid-cols-8 grid-rows-7 w-full h-screen border-1 border-borderTone drop-shadow-mk group-hover:opacity-100 opacity-0 group-hover:visible invisible absolute top-15.75 left-0 bg-white z-20">
+                      <div className="col-span-2 row-span-5 border-r border-[#cccccc]">
+                        <ul>
+                          {item.hoverMenuList.map((i) => (
+                            <li key={i.id} className="group/inner_01 w-full px-4 py-3 hover:bg-[#F5F7FF] transition-colors">
+                              <Link href={i.path} className="font-semibold text-sm lgx:text-base text-black cursor-pointer">
+                                {i.name}
+                              </Link>
 
-                        {/* Hover BrandLogo slider part */}
-                        <div className="col-span-8 row-span-2 p-4 border-t border-[#cccccc]">
-                          <Hover_slider />
-                        </div>
+                              {/* Inner Hover Menu Part Start - 01 */}
+                              {i.innerHoverMenuList_01 && (
+                                <div className="grid grid-cols-8 grid-rows-4 xl:w-236 2xl:w-239.75 h-112.75 group-hover/inner_01:opacity-100 opacity-0 group-hover/inner_01:visible invisible absolute top-0 left-79.75 bg-white z-30">
+                                  <div className="col-span-2 row-span-4 border-r border-[#cccccc]">
+                                    <ul>
+                                      {i.innerHoverMenuList_01.map((inner_01) => (
+                                        <li key={inner_01.id} className="group/inner_02 w-full px-4 py-3 hover:bg-[#F5F7FF] transition-colors">
+                                          <Link href={inner_01.path} className="font-semibold text-sm lgx:text-base text-black cursor-pointer">
+                                            {inner_01.name}
+                                          </Link>
+
+                                          {/* Inner Hover Menu Part Start - 02 */}
+                                          {inner_01.innerHoverMenuList_02 && (
+                                            <div className="xl:w-58 2xl:w-59.75 h-112.75 group-hover/inner_02:opacity-100 opacity-0 group-hover/inner_02:visible invisible absolute top-0 left-59.75 bg-white z-40">
+                                              <ul>
+                                                {inner_01.innerHoverMenuList_02.map((inner_02) => (
+                                                  <li key={inner_02.id} className="w-full px-4 py-3 hover:bg-[#F5F7FF] transition-colors">
+                                                    <Link href={inner_02.path} className="font-semibold text-sm lgx:text-base text-black cursor-pointer">
+                                                      {inner_02.name}
+                                                    </Link>
+                                                  </li>
+                                                ))}
+                                              </ul>
+                                            </div>
+                                          )}
+                                          {/* Inner Hover Menu Part End - 02 */}
+                                            
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                  <div className="col-span-2 row-span-4 border-r border-[#cccccc]"></div>
+                                  <div className="col-span-4 row-span-4 lg:px-3 lg:py-6 lgx:px-6 lgx:py-5">
+                                    <Flex className="justify-between">
+                                      <Product_item stock={Stock} src={Tab_01} alt={"Tab image"} icon={FaStar} review="Reviews (4)" text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" thrPrice="$499.00" price="$480.00" />
+                                      <Product_item stock={Stock} src={Tab_01} alt={"Tab image"} icon={FaStar} review="Reviews (4)" text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" thrPrice="$499.00" price="$480.00" />
+                                    </Flex>
+                                  </div>
+                                </div>
+                              )}
+                              {/* Inner Hover Menu Part End - 01 */}
+
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="col-span-6 row-span-5 lg:px-3 lg:py-6 lgx:px-6 lgx:py-5">
+                        <Flex className="justify-between">
+                          <Product_item stock={Stock} src={Laptop_01} alt={"Laptop image"} icon={FaStar} review="Reviews (4)" text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" thrPrice="$499.00" price="$480.00" />
+                          <Product_item stock={Check} src={Cpu_01} alt={"Cpu image"} icon={FaStar} review="Reviews (4)" text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" thrPrice="$499.00" price="$480.00" />
+                          <Product_item stock={Stock} src={Laptop_01} alt={"Laptop image"} icon={FaStar} review="Reviews (4)" text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" thrPrice="$499.00" price="$480.00" />
+                          <Product_item stock={Stock} src={Cpu_01} alt={"Cpu image"} icon={FaStar} review="Reviews (4)" text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" thrPrice="$499.00" price="$480.00" />
+                        </Flex>
+                      </div>
+
+                      {/* Hover BrandLogo slider part */}
+                      <div className="col-span-8 row-span-2 p-4 border-t border-[#cccccc]">
+                        <Hover_slider />
                       </div>
                     </div>
                   )}
+                  {/* Hover Menu Part End  */}
+
                 </li>
               ))}
               <button className="ml-2 px-5 py-1.5 cursor-pointer border-2 border-secondary rounded-4xl font-semibold capitalize text-sm text-secondary">our deals</button>
