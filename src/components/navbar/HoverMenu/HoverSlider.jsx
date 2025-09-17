@@ -2,7 +2,6 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-
 import Slider from "react-slick";
 
 import brandLogo_01 from "@/assets/logo/brandLogo_01.png";
@@ -14,7 +13,6 @@ import brandLogo_06 from "@/assets/logo/brandLogo_06.png";
 import brandLogo_07 from "@/assets/logo/brandLogo_07.png";
 
 const Hover_slider = () => {
-
    const settings = {
     dots: false,
     arrows: false,
@@ -23,27 +21,27 @@ const Hover_slider = () => {
     speed: 500,
     slidesToShow: 6,
     slidesToScroll: 1,
-    // responsive: [
-    //   {
-    //     breakpoint: 1024,
-    //     settings: {
-    //       slidesToShow: 5,
-    //     }
-    //   },
-    //   {
-    //     breakpoint: 768,
-    //     settings: {
-    //       slidesToShow: 3,
-    //     }
-    //   },
-    //   {
-    //     breakpoint: 480,
-    //     settings: {
-    //       slidesToShow: 2,
-    //     }
-    //   }
-    // ]
-  };
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 5,
+        }
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 3,
+        }
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 2,
+        }
+      }
+    ]
+   };
 
   const hoverMenuLogo = [
     { id: 1, src: brandLogo_01, href: "/roccat", alt: "Roccat Logo" },

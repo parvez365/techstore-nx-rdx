@@ -1,6 +1,6 @@
 import React from "react";
 import Flex from "../../layer/Flex";
-import ReusableTopFooter from "./ReusableTopFooter";
+import ReusableTopFooter from "./TopFooterReusable";
 
 import Support_icon from "@/assets/icons/support_icon.png";
 import Account_icon from "@/assets/icons/account_icon.png";

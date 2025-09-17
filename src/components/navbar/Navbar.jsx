@@ -5,27 +5,18 @@ import Image from "next/image";
 
 import { FiSearch, FiShoppingCart } from "react-icons/fi";
 import { IoCloseSharp } from "react-icons/io5";
-import { FaStar } from "react-icons/fa";
 
 import Container from "../layer/Container";
 import Flex from "../layer/Flex";
 
-import Product_item from "../reusable/Product_item";
-import Hover_slider from "./HoverMenu/Hover_slider";
+import Hover_slider from "./HoverMenu/HoverSlider";
 import Menu_cart from "./MiniCart/MenuCart";
-import Menu_search from "./Menu_search";
-import Menu_user from "./Menu_user";
-import Menu_data from "./Menu_data";
+import Menu_search from "./MenuSearch";
+import Menu_user from "./MenuUser";
+import Menu_data from "./MenuData";
 
 import Logo from "@/assets/logo/Logo.png";
 import prvz from "@/assets/images/prvz.png";
-
-import Stock from '@/assets/icons/stock.png';
-import Check from '@/assets/icons/check.png';
-
-import Laptop_01 from '@/assets/images/Laptop_01.png';
-import Cpu_01 from '@/assets/images/Cpu_01.png';
-import Tab_01 from '@/assets/images/Tab_01.png';
 
 const Navbar = () => {
   let navbarMenu = Menu_data;
@@ -73,7 +64,7 @@ const Navbar = () => {
 
                   {/* Hover Menu Part Start  */}
                   {item.hoverMenuList && (
-                    <div className="grid grid-cols-8 grid-rows-7 w-full h-screen border-1 border-borderTone drop-shadow-mk group-hover:opacity-100 opacity-0 group-hover:visible invisible absolute top-15.75 left-0 bg-white z-20">
+                    <div className="grid grid-cols-8 grid-rows-7 w-full h-142.5 border-1 border-borderTone drop-shadow-mk group-hover:opacity-100 opacity-0 group-hover:visible invisible absolute top-15.75 left-0 bg-white z-20">
                       <div className="col-span-2 row-span-5 border-r border-[#cccccc]">
                         <ul>
                           {item.hoverMenuList.map((i) => (
@@ -84,7 +75,7 @@ const Navbar = () => {
 
                               {/* Inner Hover Menu Part Start - 01 */}
                               {i.innerHoverMenuList_01 && (
-                                <div className="grid grid-cols-8 grid-rows-4 xl:w-236 2xl:w-239.75 h-112.75 group-hover/inner_01:opacity-100 opacity-0 group-hover/inner_01:visible invisible absolute top-0 left-79.75 bg-white z-30">
+                                <div className="grid grid-cols-8 grid-rows-4 w-239.75 h-101.5 group-hover/inner_01:opacity-100 opacity-0 group-hover/inner_01:visible invisible absolute top-0 left-79.75 bg-white z-30">
                                   <div className="col-span-2 row-span-4 border-r border-[#cccccc]">
                                     <ul>
                                       {i.innerHoverMenuList_01.map((inner_01) => (
@@ -95,7 +86,7 @@ const Navbar = () => {
 
                                           {/* Inner Hover Menu Part Start - 02 */}
                                           {inner_01.innerHoverMenuList_02 && (
-                                            <div className="xl:w-58 2xl:w-59.75 h-112.75 group-hover/inner_02:opacity-100 opacity-0 group-hover/inner_02:visible invisible absolute top-0 left-59.75 bg-white z-40">
+                                            <div className="w-59.75 h-101.5 group-hover/inner_02:opacity-100 opacity-0 group-hover/inner_02:visible invisible absolute top-0 left-59.75 bg-white z-40">
                                               <ul>
                                                 {inner_01.innerHoverMenuList_02.map((inner_02) => (
                                                   <li key={inner_02.id} className="w-full px-4 py-3 hover:bg-[#F5F7FF] transition-colors">
@@ -114,10 +105,9 @@ const Navbar = () => {
                                     </ul>
                                   </div>
                                   <div className="col-span-2 row-span-4 border-r border-[#cccccc]"></div>
-                                  <div className="col-span-4 row-span-4 lg:px-3 lg:py-6 lgx:px-6 lgx:py-5">
-                                    <Flex className="justify-between">
-                                      <Product_item stock={Stock} src={Tab_01} alt={"Tab image"} icon={FaStar} review="Reviews (4)" text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" thrPrice="$499.00" price="$480.00" />
-                                      <Product_item stock={Stock} src={Tab_01} alt={"Tab image"} icon={FaStar} review="Reviews (4)" text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" thrPrice="$499.00" price="$480.00" />
+                                  <div className="col-span-4 row-span-4">
+                                    <Flex className="items-center justify-between">
+                                      {/* <ProductCard />*/}
                                     </Flex>
                                   </div>
                                 </div>
@@ -128,13 +118,8 @@ const Navbar = () => {
                           ))}
                         </ul>
                       </div>
-                      <div className="col-span-6 row-span-5 lg:px-3 lg:py-6 lgx:px-6 lgx:py-5">
-                        <Flex className="justify-between">
-                          <Product_item stock={Stock} src={Laptop_01} alt={"Laptop image"} icon={FaStar} review="Reviews (4)" text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" thrPrice="$499.00" price="$480.00" />
-                          <Product_item stock={Check} src={Cpu_01} alt={"Cpu image"} icon={FaStar} review="Reviews (4)" text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" thrPrice="$499.00" price="$480.00" />
-                          <Product_item stock={Stock} src={Laptop_01} alt={"Laptop image"} icon={FaStar} review="Reviews (4)" text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" thrPrice="$499.00" price="$480.00" />
-                          <Product_item stock={Stock} src={Cpu_01} alt={"Cpu image"} icon={FaStar} review="Reviews (4)" text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" thrPrice="$499.00" price="$480.00" />
-                        </Flex>
+                      <div className="col-span-6 row-span-5">
+                        {/* <ProductSection /> */}
                       </div>
 
                       {/* Hover BrandLogo slider part */}

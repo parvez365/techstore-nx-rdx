@@ -1,8 +1,13 @@
 import React from 'react';
+import Container from '@/components/layer/Container';
 
 const page = () => {
   return (
-    <div>product</div>
+    <>
+     <Container>
+      <div>product</div>
+     </Container>
+    </>
   )
 }
 

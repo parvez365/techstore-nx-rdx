@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import Flex from "@/components/layer/Flex";
-import MenuCart_product from "./MenuCart_product";
+import MenuCart_product from "./MenuCartProduct";
 
 import paypal from "@/assets/icons/paypal.png";
 
