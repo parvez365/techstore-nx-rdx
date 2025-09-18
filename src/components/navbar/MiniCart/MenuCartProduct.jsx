@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 import Flex from '../../layer/Flex';
 
-import Cpu from '@/assets/images/msi_Cpu.png';
+import cpu from '@/assets/images/msi_cpu.png';
 import cross from '@/assets/icons/Cross.png';
 import edit from '@/assets/icons/Edit.png';
 
@@ -14,7 +14,7 @@ const Cart_product = ({text}) => {
       <Flex className="items-center">
         <h2>1 x</h2>
         <Link href="/">
-          <Image src={Cpu} alt="msi-cpu" className="w-16 h-16" />
+          <Image src={cpu} alt="msi-cpu" className="w-16 h-16" />
         </Link>
         <div className="text-start w-42">
           <h4 className="font-normal text-sm text-black">
