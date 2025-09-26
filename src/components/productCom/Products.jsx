@@ -17,10 +17,10 @@ const Products = async () => {
           </div>
         ) : data.products.length === 0 ? (
           <div className="text-gray-500 text-center">
-            No products available right now.
+            No products available right now
           </div>
         ) : (
-          data.products.slice(0,8).map((product) => (
+          data.products.slice(0, 8).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))
         )}

@@ -1,9 +1,9 @@
 import React from 'react';
 
-const page = () => {
+const printerScanner = () => {
   return (
     <div>printer-scanner</div>
   )
 }
 
-export default page;
+export default printerScanner;

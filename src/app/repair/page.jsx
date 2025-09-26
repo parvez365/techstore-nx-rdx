@@ -1,9 +1,9 @@
 import React from 'react';
 
-const page = () => {
+const repair = () => {
   return (
     <div>repair</div>
   )
 }
 
-export default page;
+export default repair;

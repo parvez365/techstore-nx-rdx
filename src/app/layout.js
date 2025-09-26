@@ -1,5 +1,7 @@
 import "./globals.css";
 import { Poppins } from "next/font/google";
+import { Providers } from "./redux/providers";
+
 import Header from "@/components/header/Header";
 import Navbar from "@/components/navbar/Navbar";
 import TopFooter from "@/components/footer/topFooter/TopFooter";
@@ -19,11 +21,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${poppins.className}  antialiased`}>
+        <Providers>
         <Header />
         <Navbar />
         {children}
         <TopFooter />
         <Footer />
+        </Providers>
       </body>
     </html>
   );

@@ -1,9 +1,9 @@
 import React from 'react';
 
-const page = () => {
+const pcParts = () => {
   return (
     <div>pc-parts</div>
   )
 }
 
-export default page;
+export default pcParts;

@@ -30,7 +30,7 @@ const ProductCard = ({ product }) => {
 
       {/* Product Image */}
       <div className="py-6 flex justify-center">
-        <Link href="/">
+        <Link href={`/product/${product.id}`}>
           <Image 
             src={product.thumbnail} 
             alt={product.title}
@@ -73,7 +73,7 @@ const ProductCard = ({ product }) => {
         </h3>
       </Flex>
       <div className="absolute -left-0.25 bottom-0">
-        <button className="w-75 py-3.5 rounded-b-2xl cursor-pointer text-white font-medium bg-blue-600 hover:bg-blue-700 transition-colors">
+        <button href="/cart" className="w-75 py-3.5 rounded-b-2xl cursor-pointer text-white font-medium bg-blue-600 hover:bg-blue-700 transition-colors">
              Add to Cart
         </button>
       </div>

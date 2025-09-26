@@ -1,9 +1,9 @@
 import React from 'react';
 
-const page = () => {
+const laptop = () => {
   return (
     <div>laptops</div>
   )
 }
 
-export default page;
+export default laptop;

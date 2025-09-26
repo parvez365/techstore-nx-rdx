@@ -1,9 +1,9 @@
 import React from 'react';
 
-const page = () => {
+const cart = () => {
   return (
     <div>cart</div>
   )
 }
 
-export default page;
+export default cart;

@@ -3,9 +3,7 @@ import { API_URL } from "../../constant";
 
 const getProducts = async () => {
   try {
-    const res = await fetch(`${API_URL}/products`, /*{
-      cache: "force-cache"
-    }*/);
+    const res = await fetch(`${ API_URL }/products`,);
     const data = await res.json();
     if (!res.ok) {
       return { error : "not ok"};
@@ -13,14 +11,13 @@ const getProducts = async () => {
     return data;
 
   } catch (error) {
-    return { error: error };
+    return { error: error }
   }
 };
-// const getHoverProducts = async (id) => {
+
+// const getAuth = async () => {
 //   try {
-//     const res = await fetch(`${API_URL}/products`, /*{
-//       cache: "force-cache"
-//     }*/);
+//     const res = await fetch(`${ API_URL }/auth/login`,);
 //     const data = await res.json();
 //     if (!res.ok) {
 //       return { error : "not ok"};

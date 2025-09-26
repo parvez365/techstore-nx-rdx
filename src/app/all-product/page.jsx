@@ -1,9 +1,9 @@
 import React from 'react';
 
-const page = () => {
+const allProduct = () => {
   return (
-    <div>product</div>
+    <div>all-product</div>
   )
 }
 
-export default page;
+export default allProduct;

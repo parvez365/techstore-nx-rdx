@@ -3,11 +3,11 @@ import Link from "next/link";
 import Image from "next/image";
 
 import Flex from "@/components/layer/Flex";
-import MenuCart_product from "./MenuCartProduct";
+import MenuCartProduct from "./MenuCartProduct";
 
 import paypal from "@/assets/icons/paypal.png";
 
-const Menu_cart = () => {
+const MenuCart = () => {
 
   const cartItems = [
     { id: 1, name: "Product 1", price: 249.50 },
@@ -36,7 +36,7 @@ const Menu_cart = () => {
       </div>
       <div>
         {cartItems.map(item => (
-          <MenuCart_product key={item.id} product={item} text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" />
+          <MenuCartProduct key={item.id} product={item} text="EX DISPLAY : MSI Pro 16 Flex-036AU 15.6 MULTITOUCH All-In-On" />
         ))}
       </div>
       <div className="">
@@ -68,4 +68,4 @@ const Menu_cart = () => {
   );
 };
 
-export default Menu_cart;
+export default MenuCart;
