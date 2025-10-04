@@ -1,12 +1,12 @@
 import Banner from "@/components/Banner";
-import Products from "@/components/productCom/Products";
+import ProductCard from "@/components/productCom/ProductCard";
 import Accordion from "@/components/accordion/Accordion";
  
 export default function Home() {
   return (
     <>
       <Banner />
-      <Products />
+      <ProductCard />
       <Accordion />
     </>
   );

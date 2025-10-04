@@ -1,14 +1,14 @@
 import React from 'react';
 import Container from '@/components/layer/Container';
 
-const product = () => {
+const Products = () => {
   return (
     <>
      <Container>
-      <div>product</div>
+      <div>products</div>
      </Container>
     </>
   )
 }
 
-export default product;
+export default Products;
