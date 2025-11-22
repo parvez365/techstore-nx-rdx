@@ -4,7 +4,7 @@ import Image from "next/image";
 
 import Flex from '@/components/layer/Flex';
 
-const TopFooterReusable = ({src, alt, title, text}) => {
+const FooterReusable = ({src, alt, title, text}) => {
   return (
     <div className="w-66.25">
       <Flex className="items-center justify-center">
@@ -20,4 +20,4 @@ const TopFooterReusable = ({src, alt, title, text}) => {
   )
 }
 
-export default TopFooterReusable;
+export default FooterReusable;

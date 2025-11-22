@@ -17,7 +17,7 @@ const MenuCart = () => {
   const subtotal = cartItems.reduce((sum, item) => sum + item.price, 0);
 
   return (
-    <div className="w-77.5 py-6 border-1 border-borderTone bg-white drop-shadow-mk absolute top-16 -right-4 -translate-y-6 z-10">
+    <div className="w-77.5 py-6 border-1 border-borderTone bg-white drop-shadow-mk absolute top-17.5 lg:top-17.25 -right-4 -translate-y-6 z-10">
       <div className="shape w-3 h-3 rounded-sm border-t-1 border-l-1 border-borderTone bg-white rotate-45 absolute right-4 -top-1.5"></div>
       <div className="border-b-1 border-borderTone">
         <div className="text-center mb-5">

@@ -12,7 +12,7 @@ import brandLogo_05 from "@/assets/logo/brandLogo_05.png";
 import brandLogo_06 from "@/assets/logo/brandLogo_06.png";
 import brandLogo_07 from "@/assets/logo/brandLogo_07.png";
 
-const Hover_slider = () => {
+const HoverSlider = () => {
    const settings = {
     dots: false,
     arrows: false,
@@ -68,4 +68,4 @@ const Hover_slider = () => {
   );
 };
 
-export default Hover_slider;
+export default HoverSlider;

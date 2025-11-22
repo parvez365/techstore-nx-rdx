@@ -3,10 +3,10 @@ import Image from "next/image";
 import clock from "@/assets/icons/clock.png";
 import location from "@/assets/icons/location.png";
 
-const Shop_info = () => {
+const ShopInformation = () => {
   return (
-    <div className="w-72 py-5 text-start border-1 border-borderTone drop-shadow-mk bg-white absolute left-30 top-6 translate-y-1.5 z-30">
-      <div className="shape w-3 h-3 rounded-sm border-t-1 border-l-1 border-borderTone bg-white rotate-45 absolute left-15.5 -top-1.5"></div>
+    <div className="w-72 py-5 text-start border-1 border-borderTone drop-shadow-mk bg-white absolute left-55 lg:left-30 top-6.5 lg:top-6 translate-y-1.5 z-50">
+      <div className="shape w-3 h-3 rounded-sm border-t-1 border-l-1 border-borderTone bg-white rotate-45 absolute left-28.5 xsl:left-15.5 -top-1.5"></div>
       <div className="time px-4 pb-5 flex border-b-2 border-borderTone">
         <Image src={clock} alt="clock icon" className="w-8.75 h-8.75"/>
         <div className="ml-2">
@@ -22,13 +22,13 @@ const Shop_info = () => {
           </h3>
         </div>
       </div>
-      <div className="location px-4 py-4 flex border-b-2 border-borderTone">
+      <div className="location px-3.75 py-4 flex border-b-2 border-borderTone">
         <Image src={location} alt="location icon" className="w-8.75 h-8.75"/>
         <div className="ml-2">
           <h4 className="mt-0.5 mb-1.5 font-medium text-sm leading-6 text-black">
             Address :{" "}
           </h4>
-          <p className="font-semibold text-sm text-black">South Keranigonj, Dhaka-1311</p>
+          <p className="font-semibold text-sm text-black">South Keranigonj, Dhaka-1310</p>
         </div>
       </div>
       <div className="ml-3 mt-5 px-4">
@@ -45,4 +45,4 @@ const Shop_info = () => {
   );
 };
 
-export default Shop_info;
+export default ShopInformation;

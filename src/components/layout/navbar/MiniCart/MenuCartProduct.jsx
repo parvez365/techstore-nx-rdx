@@ -2,7 +2,7 @@ import React from "react";
 import Link from 'next/link';
 import Image from 'next/image';
 
-import Flex from '../../layer/Flex';
+import Flex from '../../../layer/Flex';
 
 import cpu from '@/assets/images/msi_cpu.png';
 import cross from '@/assets/icons/Cross.png';

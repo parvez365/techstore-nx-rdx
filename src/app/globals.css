@@ -3,6 +3,9 @@
 @import "slick-carousel/slick/slick-theme.css";
 
 @theme {
+  --breakpoint-lgx: 1240px;
+  --breakpoint-xsl: 400px;
+  /* --breakpoint-xxsl: 280px; */
 
   /* Custom Color */
   --color-primary: #000000;

@@ -1,6 +1,7 @@
 "use client"
 import React, { useState, useRef, useEffect } from "react";
 import { FaPlus, FaMinus } from "react-icons/fa6";
+
 import Flex from "../layer/Flex";
 
 const AccordionReusable = ({ id, title, text }) => {
@@ -16,8 +17,7 @@ const AccordionReusable = ({ id, title, text }) => {
 
   return (
     <div className="py-3 sm:px-3 md:py-5 border-b border-[#cccccc]">
-      <button
-        onClick={() => setView(!view)}
+      <button onClick={() => setView(!view)}
         className="flex items-center justify-between w-full overflow-hidden"
       >
         <Flex className="items-center">
@@ -37,9 +37,7 @@ const AccordionReusable = ({ id, title, text }) => {
       <div
         ref={contentRef}
         style={{ height: `${contentHeight}px` }}
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          view ? "opacity-100" : "opacity-0"
-        }`}
+        className={`overflow-hidden transition-all duration-300 ease-in-out ${view ? "opacity-100" : "opacity-0"}`}
       >
         <div className="mt-1 sm:mt-2 w-xs sm:w-xl md:w-2xl lg:w-4xl xl:w-5xl ml-6 sm:ml-11 font-normal text-sm md:text-base leading-5.5 lg:leading-6 xl:leading-7 tracking-[-2%] text-[#636363]">
           {text}

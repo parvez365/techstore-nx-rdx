@@ -1,11 +1,12 @@
 import "./globals.css";
+import { cn } from "@/lib/utils";
 import { Poppins } from "next/font/google";
-import { Providers } from "./redux/providers";
+import { Providers } from "@/features/providers";
 
-import Header from "@/components/header/Header";
-import Navbar from "@/components/navbar/Navbar";
-import TopFooter from "@/components/footer/topFooter/TopFooter";
-import Footer from "@/components/footer/Footer";
+import Header from "@/components/layout/header/Header";
+import Navbar from "@/components/layout/navbar/Navbar";
+import TopFooter from "@/components/layout/footer/topFooter/TopFooter";
+import Footer from "@/components/layout/footer/Footer";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -13,20 +14,23 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: "Tech_Store",
-  description: "Tech Store E-commerce App",
+  title: "Tech_store",
+  description: "Tech store E-commerce app",
+  icons: {icon: "/logo.svg" },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${poppins.className}  antialiased`}>
+      <body className={cn(`${poppins.className} antialiased flex flex-col min-h-screen`)}>
         <Providers>
-        <Header />
-        <Navbar />
-        {children}
-        <TopFooter />
-        <Footer />
+          <Header />
+          <Navbar />
+          <main className="flex-grow">
+            {children}
+          </main>
+          <TopFooter />
+          <Footer />
         </Providers>
       </body>
     </html>

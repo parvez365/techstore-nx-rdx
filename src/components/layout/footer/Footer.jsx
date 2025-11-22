@@ -3,8 +3,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { FaSquareFacebook, FaLinkedin } from "react-icons/fa6";
 
-import Container from '../layer/Container';
-import Flex from '../layer/Flex';
+import Container from '../../layer/Container';
+import Flex from '../../layer/Flex';
 
 import paypal from "@/assets/images/paypal.png";
 import visa from "@/assets/images/visa.png";
@@ -85,7 +85,7 @@ const Footer = () => {
               <h4 className="font-poppins font-medium text-xl text-white/50">Address</h4>
               <div className="mt-8 ">
                 <h4 className="my-2 font-poppins font-semibold text-[15px] text-white">
-                  Address: <span className="ml-1 font-medium"> South Keranigonj, Dhaka-1311</span>
+                  Address: <span className="ml-1 font-medium"> South Keranigonj, Dhaka-1310</span>
                 </h4>
                 <h4 className="my-2 font-poppins font-semibold text-[15px] text-white">
                   E-mail: <span className="ml-1 font-medium text-secondary"><Link href="mailto:parvez.devp@gmail.com"> parvez.devp@gmail.com</Link></span>
