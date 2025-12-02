@@ -17,14 +17,14 @@ const MenuCart = () => {
   const subtotal = cartItems.reduce((sum, item) => sum + item.price, 0);
 
   return (
-    <div className="w-77.5 py-6 border-1 border-borderTone bg-white drop-shadow-mk absolute top-17.5 lg:top-17.25 -right-4 -translate-y-6 z-10">
-      <div className="shape w-3 h-3 rounded-sm border-t-1 border-l-1 border-borderTone bg-white rotate-45 absolute right-4 -top-1.5"></div>
-      <div className="border-b-1 border-borderTone">
+    <div className="w-77.5 py-6 border-1 border-borderCuz bg-fieldCuz absolute top-17.5 lg:top-17.25 -right-4 -translate-y-6 z-50">
+      <div className="shape w-3 h-3 rounded-sm border-t-1 border-l-1 border-borderCuz rotate-45 bg-fieldCuz absolute right-4 -top-1.5"></div>
+      <div className="border-b-1 border-borderCuz">
         <div className="text-center mb-5">
           <h3 className="my-1.5 font-semibold text-lg leading-7 text-black">
             My Cart
           </h3>
-          <p className="font-normal text-sm text-[#A2A6B0]">
+          <p className="font-normal text-sm text-hoverCuz">
             {itemCount} {itemCount === 1 ? 'item' : 'items'} in cart
           </p>
           <Link href="/cart" className="flex justify-center">
@@ -41,9 +41,9 @@ const MenuCart = () => {
       </div>
       <div className="">
         <div className="mt-4 mb-3.5">
-          <h2 className="font-semibold text-sm leading-5 text-[#A2A6B0]">
+          <h2 className="font-semibold text-sm leading-5 text-hoverCuz text-center">
             Subtotal:{" "}
-            <span className="text-lg leading-6.5 text-black">${subtotal.toFixed(2)}</span>
+            <span className="text-lg leading-6.5">${subtotal.toFixed(2)}</span>
           </h2>
         </div>
         <div className="flex justify-center">
@@ -55,8 +55,8 @@ const MenuCart = () => {
         </div>
         <div className="mt-1.5 flex justify-center">
           <Link href="/paypal-checkout" >
-            <Flex className="items-center justify-between px-10 py-2.5 bg-[#FFB800] rounded-[48px]">
-              <span className="mr-2 font-semibold text-xs text-black">
+            <Flex className="items-center justify-between px-10 py-2.5 rounded-[48px] bg-[#FFB800] cursor-pointer">
+              <span className="mr-2 font-semibold text-xs leading-4 text-black">
                 Check out with
               </span>
               <Image src={paypal} alt="paypal" className="w-18 h-4.5" />

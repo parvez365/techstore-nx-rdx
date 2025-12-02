@@ -7,7 +7,7 @@ const Accordion = () => {
     <>
       <Container className="my-20">
         <div className="w-80 sm:w-150 lg:w-248 mx-auto text-center">
-          <h2 className="font-normal text-3xl sm:text-[34px] lg:text-5xl leading-10 lg:leading-18 tracking-[-1%] text-[#111111]">Constant collaboration is how we roll. Let's see if we are a good fit.</h2>
+          <h2 className="font-normal text-3xl sm:text-[34px] lg:text-5xl leading-10 lg:leading-18 tracking-[-1%]">Constant collaboration is how we roll. Let's see if we are a good fit.</h2>
         </div>
         <div className="mt-15">
             <div className="">

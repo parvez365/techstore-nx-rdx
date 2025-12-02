@@ -16,7 +16,7 @@ const ProductCard = async () => {
         {data.products.slice(0, 8).map((product) => (
           <div
             key={product.id}
-            className="w-75 p-6.5 rounded-2xl border border-borderTone relative bg-white shadow-sm hover:shadow-md transition-shadow"
+            className="w-75 p-6.5 rounded-2xl border border-borderCuz relative bg-white hover:shadow-lg transition-shadow duration-300"
           >
             <div className="mb-2">
               <Link href="/">
@@ -89,10 +89,10 @@ const ProductCard = async () => {
                   : product.price}
               </h3>
             </Flex>
-            <div className="absolute -left-0.25 bottom-0">
+            <div className="absolute left-0 bottom-0 w-full">
               <button
                 href="/cart"
-                className="w-75 py-3.5 rounded-b-2xl cursor-pointer text-white font-medium bg-blue-600 hover:bg-blue-700 transition-colors"
+                className="w-full py-3.5 border-l border-b border-r border-secondary rounded-b-2xl font-medium text-white text-center bg-blue-600 hover:bg-blue-700 transition-colors cursor-pointer"
               >
                 Add to Cart
               </button>

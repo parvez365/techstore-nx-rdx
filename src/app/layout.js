@@ -2,6 +2,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Poppins } from "next/font/google";
 import { Providers } from "@/features/providers";
+import { ThemeProviders } from "./ThemeProviders";
 
 import Header from "@/components/layout/header/Header";
 import Navbar from "@/components/layout/navbar/Navbar";
@@ -21,16 +22,18 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={cn(`${poppins.className} antialiased flex flex-col min-h-screen`)}>
         <Providers>
-          <Header />
-          <Navbar />
-          <main className="flex-grow">
-            {children}
-          </main>
-          <TopFooter />
-          <Footer />
+          <ThemeProviders>
+            <Header />
+            <Navbar />
+            <main className="flex-grow">
+              {children}
+            </main>
+            <TopFooter />
+            <Footer />
+          </ThemeProviders>
         </Providers>
       </body>
     </html>

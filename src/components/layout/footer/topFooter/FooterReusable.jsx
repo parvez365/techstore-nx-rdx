@@ -6,7 +6,7 @@ import Flex from '@/components/layer/Flex';
 
 const FooterReusable = ({src, alt, title, text}) => {
   return (
-    <div className="w-66.25">
+    <div className="mx-3 lgx:mx-6 my-6 lg:my-0 px-8 py-6 rounded-8 drop-shadow-lsl bg-white">
       <Flex className="items-center justify-center">
         <Link href="/" className="w-16.25 h-16.25 rounded-full bg-secondary flex items-center justify-center">
           <Image className="w-7.25 h-7.25" src={src} alt={alt} />

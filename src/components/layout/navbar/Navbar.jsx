@@ -11,9 +11,10 @@ import Flex from "@/components/layer/Flex";
 
 // import HoverProductsFour from "./HoverMenu/HoverProductsFour";
 import ResponsiveMenu from "./responsive/ResponsiveMenu";
+import ThemeToggle from "@/components/layout/navbar/ThemeToggle";
 import HoverSlider from "./HoverMenu/HoverSlider";
-import MenuSearch from "./MenuSearch";
 import MenuCart from "./MiniCart/MenuCart";
+import MenuSearch from "./MenuSearch";
 import MenuUser from "./MenuUser";
 import MenuData from "./MenuData";
 
@@ -52,7 +53,7 @@ const Navbar = () => {
   return (
    <>
     <div className="hidden lg:block">
-      <nav className="sticky top-0 border-b border-borderTone z-40">
+      <nav className="sticky top-0 border-t border-b border-borderCuz dark:bg-white z-40">
         <Container className=" relative">
           <div className="py-1.5 flex items-center justify-between">
             <Link href="/" className="px-1 py-2">
@@ -62,38 +63,38 @@ const Navbar = () => {
               <ul className="flex items-center justify-between">
                 {navbarMenu.map((item) => (
                   <li key={item.id} className="group">
-                    <Link href={item.path} className="mx-1.5 px-0.75 lgx:px-1.5 py-6 font-semibold text-[13px] lgx:text-sm text-black">
+                    <Link href={item.path} className="mx-1.5 px-0.75 lgx:px-1.5 py-6 font-semibold text-[13px] lgx:text-sm">
                       {item.name}
                     </Link>
 
                     {/* Hover Menu Part Start  */}
                     {item.hoverMenuList && (
-                      <div className="grid grid-cols-8 grid-rows-7 w-full h-142.5 border-1 border-borderTone drop-shadow-mk group-hover:opacity-100 opacity-0 group-hover:visible invisible absolute top-17.5 left-0 bg-white z-20">
-                        <div className="col-span-2 row-span-5 border-r border-[#cccccc]">
+                      <div className="grid grid-cols-8 grid-rows-7 w-full h-142.5 border-1 border-borderCuz bg-fieldCuz group-hover:opacity-100 opacity-0 group-hover:visible invisible absolute top-17.5 left-0 z-50">
+                        <div className="col-span-2 row-span-5 border-r border-borderCuz">
                           <ul>
                             {item.hoverMenuList.map((i) => (
-                              <li key={i.id} className="group/inner_01 w-full px-4 py-3 hover:bg-[#F5F7FF] transition-colors">
-                                <Link href={i.path} className="font-semibold text-[13px] lgx:text-sm text-black cursor-pointer">
+                              <li key={i.id} className="group/inner_01 w-full px-4 py-3">
+                                <Link href={i.path} className="font-semibold text-[13px] lgx:text-sm leading-0 text-black cursor-pointer">
                                   {i.name}
                                 </Link>
 
                                 {/* Inner Hover Menu Part Start - 01 */}
                                 {i.innerHoverMenuList_01 && (
-                                  <div className="grid grid-cols-8 grid-rows-4 w-190 lgx:w-239.75 h-101.5 group-hover/inner_01:opacity-100 opacity-0 group-hover/inner_01:visible invisible absolute top-0 left-64 lgx:left-79.75 bg-white z-30">
-                                    <div className="col-span-2 row-span-4 border-r border-[#cccccc]">
+                                  <div className="grid grid-cols-8 grid-rows-4 w-190 lgx:w-239.75 h-101.5 group-hover/inner_01:opacity-100 opacity-0 group-hover/inner_01:visible invisible absolute top-0 left-64 lgx:left-79.75 z-30">
+                                    <div className="col-span-2 row-span-4 border-r border-Tone">
                                       <ul>
                                         {i.innerHoverMenuList_01.map((inner_01) => (
-                                          <li key={inner_01.id} className="group/inner_02 w-full px-4 py-3 hover:bg-[#F5F7FF] transition-colors">
+                                          <li key={inner_01.id} className="group/inner_02 w-full px-4 py-3">
                                             <Link href={inner_01.path} className="font-semibold text-[13px] lgx:text-sm text-black cursor-pointer">
                                               {inner_01.name}
                                             </Link>
 
                                             {/* Inner Hover Menu Part Start - 02 */}
                                             {inner_01.innerHoverMenuList_02 && (
-                                              <div className="w-46.75 lgx:w-59.75 h-101.5 group-hover/inner_02:opacity-100 opacity-0 group-hover/inner_02:visible invisible absolute top-0 left-47.75 lgx:left-59.75 bg-white z-40">
+                                              <div className="w-46.75 lgx:w-59.75 h-101.5 group-hover/inner_02:opacity-100 opacity-0 group-hover/inner_02:visible invisible absolute top-0 left-47.75 lgx:left-59.75 z-40">
                                                 <ul>
                                                   {inner_01.innerHoverMenuList_02.map((inner_02) => (
-                                                    <li key={inner_02.id} className="w-full px-4 py-3 hover:bg-[#F5F7FF] transition-colors">
+                                                    <li key={inner_02.id} className="w-full px-4 py-3">
                                                       <Link href={inner_02.path} className="font-semibold text-[13px] lgx:text-sm text-black cursor-pointer">
                                                         {inner_02.name}
                                                       </Link>
@@ -108,7 +109,7 @@ const Navbar = () => {
                                         ))}
                                       </ul>
                                     </div>
-                                    <div className="col-span-2 row-span-4 border-r border-[#cccccc]"></div>
+                                    <div className="col-span-2 row-span-4 border-r border-Tone"></div>
                                     <div className="col-span-4 row-span-4">
                                       {/* <HoverProductsFour /> */}
                                     </div>
@@ -125,7 +126,7 @@ const Navbar = () => {
                         </div>
 
                         {/* Hover BrandLogo slider part */}
-                        <div className="col-span-8 row-span-2 p-4 border-t border-[#cccccc]">
+                        <div className="col-span-8 row-span-2 p-4 border-t border-borderCuz">
                           <HoverSlider />
                         </div>
                       </div>
@@ -134,38 +135,40 @@ const Navbar = () => {
 
                   </li>
                 ))}
-                <button className="ml-0 lgx:ml-2 px-3 lgx:px-5 py-1.5 cursor-pointer border-2 border-secondary rounded-4xl font-semibold capitalize text-xs lgx:text-sm text-secondary">our deals</button>
+                <button className="hidden lgx:block lgx:ml-2 px-3 lgx:px-5 py-1.5 border-2 border-secondary rounded-4xl font-semibold capitalize text-xs lgx:text-sm text-secondary cursor-pointer">our deals</button>
               </ul>
             </div>
             <Flex className="items-center gap-4 lgx:gap-6">
-
               {/* Search Bar Part */}
               <div className="relative">
                 {! showSearch ? ( 
                   <button onClick={handleSearch} aria-label="Open search">
-                    <FiSearch className="mt-1.5  text-xl hover:text-secondary transition-colors cursor-pointer" />
+                    <FiSearch size={22} className="mt-2 cursor-pointer" />
                   </button>
                 ) : (
                   <div className="flex items-center">
                     <button onClick={handleSearch} aria-label="Close search">
-                      <IoCloseSharp className="text-xl hover:text-secondary transition-colors absolute top-1/2 -translate-y-1/2 right-0 cursor-pointer" />
+                      <IoCloseSharp size={24} className="absolute top-1/2 -translate-y-1/2 right-0 cursor-pointer" />
                     </button>
                     <MenuSearch />
                   </div>
                 )}
               </div>
 
+              {/* Dark ThemeToggle Part */}
+              <ThemeToggle />  
+
               {/* Shopping Cart Part */}
               <div className="mt-1.5 relative" ref={cartRef}>
-                <span className="absolute -top-2 -right-3 w-4 h-4 rounded-full bg-secondary text-white text-xs flex items-center justify-center">2</span>
+                <span className="absolute -top-2 -right-3 w-4 h-4 rounded-full bg-secondary flex items-center justify-center text-xs text-white">2</span>
                 <button onClick={() => setCart(!cart)} >
-                  <FiShoppingCart className="text-xl hover:text-secondary transition-colors cursor-pointer" />
+                  <FiShoppingCart className="text-xl cursor-pointer" />
                   { cart && <MenuCart />}
                 </button>
               </div>
 
               {/* Profile Account Part */}
-              <div className="ml-2 flex items-center justify-center w-9 h-9 rounded-full border-3 border-borderTone" ref={userRef}>
+              <div className="ml-2 flex items-center justify-center w-9 h-9 rounded-full border-3 border-Tone" ref={userRef}>
                 <button onClick={() => setUser(!user)} >
                   <Image src={prvz} alt="User Profile" className="w-8.75 h-8.75 rounded-full p-0.5 cursor-pointer" />
                   { user && <MenuUser /> }
@@ -177,7 +180,7 @@ const Navbar = () => {
       </nav>
     </div> 
     
-    {/* Mobile menu start here */}
+    {/* Mobile menu */}
       <ResponsiveMenu />
    </> 
   );

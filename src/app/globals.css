@@ -1,22 +1,29 @@
 @import "tailwindcss";
 @import "slick-carousel/slick/slick.css";
 @import "slick-carousel/slick/slick-theme.css";
-
+  
 @theme {
+  --breakpoint-xsl: 360px;
+  --breakpoint-xs: 410px;
   --breakpoint-lgx: 1240px;
-  --breakpoint-xsl: 400px;
-  /* --breakpoint-xxsl: 280px; */
 
   /* Custom Color */
-  --color-primary: #000000;
+  --color-primary: ;
   --color-secondary: #0156FF;
-  --color-borderTone: #CACDD8;
+  
+  --color-borderCuz: #CACDD8;
+  --color-hoverCuz: #A2A6B0;
+
+  /* background-color */
+  --color-darkCuz: #020202;
+  --color-fieldCuz: #F5F7FF;
 
  /* Drop Shadow */
-  --drop-shadow-mk: 0 5px 5px #CACDD8;
+  --drop-shadow-lsl: 0 5px 5px #CACDD8;
+  --drop-shadow-dsl: 0 5px 5px #1A1B1D;
 }
 
-/* Slick-Slider & customPaging  className */
+/* Slick-slider & custom paging*/
 .slick-active .active {
-  @apply bg-[#517DD4];
+  background-color: #517DD4;
 }

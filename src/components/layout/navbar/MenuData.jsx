@@ -1,18 +1,9 @@
 export default [
-  {
-    id: 1,
-    name: "Laptops",
-    path: "/laptops",
+  { id: 1, name: "Laptops", path: "/laptops",
     hoverMenuList: [
-      {
-        id: 101, 
-        name: "Everyday Use Notebooks", 
-        path: "/notebooks",
+      { id: 101, name: "Everyday Use Notebooks", path: "/notebooks",
         innerHoverMenuList_01: [
-          {
-            id: 201, 
-            name: "MSI Workstation Series", 
-            path: "/msi-workstation-series",
+          { id: 201, name: "MSI Workstation Series", path: "/msi-workstation-series",
             innerHoverMenuList_02: [
               {id: 301, name: "MSI WS Series (12)", path: "/msi-ws-series"},
               {id: 302, name: "MSI WT Series (31)", path: "/msi-wt-series"},
