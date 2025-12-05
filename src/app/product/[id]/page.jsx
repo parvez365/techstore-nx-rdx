@@ -1,16 +1,55 @@
+"use client";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { getProducts } from "@/server/action";
 
+import { useGetProductsQuery } from "@/features/products/apiProducts";
 import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
 
-export default async function ProductDetail({ params }) {
-  const { id } = await params;
-  const data = await getProducts(id);
-  const product = data.products[id - 1];
-  console.log(product);
+const ProductDetail = async ({ params }) => {
+  const { id } = params;
+  const { data, isLoading, error } = useGetProductsQuery(id);
+
+  // Handle loading state
+  if (isLoading) {
+    return (
+      <Container className="my-12">
+        <div className="flex justify-center items-center h-64">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <span className="ml-3">Loading products...</span>
+        </div>
+      </Container>
+    );
+  }
+  
+  // Handle error state
+  if (error) {
+    return (
+      <Container className="my-12">
+        <div className="text-center py-12">
+          <h2 className="text-2xl font-bold">Error loading product</h2>
+          <p className="text-red-500 mt-2">{error.message}</p>
+        </div>
+      </Container>
+    );
+  }
+
+   // Find the specific product - fix the array access
+  const product = data.products.find(p => p.id === parseInt(id)) || data.products[id - 1];
+  
+  if (!product) {
+    return (
+      <Container className="my-12">
+        <div className="text-center py-12">
+          <h2 className="text-2xl font-bold">Product not found</h2>
+          <Link href="/" className="text-indigo-600 hover:underline mt-4 inline-block">
+            Go back to homepage
+          </Link>
+        </div>
+      </Container>
+    );
+  }
 
   const netPrice = product.originalPrice 
     ? product.originalPrice 
@@ -20,7 +59,7 @@ export default async function ProductDetail({ params }) {
 
   return (
     <Container className="my-12 relative">
-      <div className="w-full mx-auto px-4 sm:px-6 lg:px-0">
+      <div className="w-full mx-auto bg-white px-4 sm:px-6 lg:px-0">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mx-auto max-md:px-2">
           <div>
             <Image
@@ -278,3 +317,5 @@ export default async function ProductDetail({ params }) {
     </Container>
   );
 }
+
+export default ProductDetail;

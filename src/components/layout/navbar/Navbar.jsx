@@ -53,7 +53,7 @@ const Navbar = () => {
   return (
    <>
     <div className="hidden lg:block">
-      <nav className="sticky top-0 border-t border-b border-borderCuz dark:bg-white z-40">
+      <nav className="sticky top-0 border-t border-b border-borderCuz z-40">
         <Container className=" relative">
           <div className="py-1.5 flex items-center justify-between">
             <Link href="/" className="px-1 py-2">
@@ -69,7 +69,7 @@ const Navbar = () => {
 
                     {/* Hover Menu Part Start  */}
                     {item.hoverMenuList && (
-                      <div className="grid grid-cols-8 grid-rows-7 w-full h-142.5 border-1 border-borderCuz bg-fieldCuz group-hover:opacity-100 opacity-0 group-hover:visible invisible absolute top-17.5 left-0 z-50">
+                      <div className="grid grid-cols-8 grid-rows-7 w-full h-142.5 border-1 border-borderCuz bg-fieldCuz group-hover:opacity-100 opacity-0 group-hover:visible invisible absolute top-17.25 left-0 z-50">
                         <div className="col-span-2 row-span-5 border-r border-borderCuz">
                           <ul>
                             {item.hoverMenuList.map((i) => (

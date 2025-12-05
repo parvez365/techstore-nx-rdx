@@ -56,11 +56,11 @@ const Banner = () => {
           transform: "translateX(-50%)",
         }}
       >
-        <ul className="flex items-center justify-center gap-2"> {dots} </ul>
+        <ul className="flex items-center justify-center gap-0 sm:gap-4"> {dots} </ul>
       </div>
     ),
     customPaging: (i) => (
-      <div className="active w-5 h-5 text-[0px] rounded-full border-3 border-[#517DD4] bg-transparent">
+      <div className="active w-3 sm:w-5 h-3 sm:h-5 text-[0px] rounded-full border-2 sm:border-3 border-[#517DD4] bg-transparent">
         {i + 1}
       </div>
     ),
@@ -79,7 +79,7 @@ const Banner = () => {
             <div key={item.id}>
               <Link href={item.href} className="block relative after:content-[''] after:absolute after:top-0 after:left-0 after:w-full after:h-full after:bg-black/50 after:z-10 -z-10">
                 <Image className="w-full h-96" src={item.src} alt={item.alt} />
-                <h3 className="font-poppins font-bold text-2xl text-white absolute bottom-4 left-56 z-20">
+                <h3 className="font-poppins font-bold text-sm sm:text-2xl text-white absolute bottom-4 left-2 sm:left-12 lg:left-40 lgx:left-56 z-20">
                   {item.title}
                 </h3>
               </Link>

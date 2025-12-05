@@ -24,6 +24,13 @@
 }
 
 /* Slick-slider & custom paging*/
+.slick-dots li {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
 .slick-active .active {
   background-color: #517DD4;
 }

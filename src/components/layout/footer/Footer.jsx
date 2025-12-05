@@ -29,7 +29,7 @@ const Footer = () => {
               <input
                 type="email"
                 placeholder="Your mail"
-                className="w-84 lgx:w-96 h-12 pl-3 border-2 border-white rounded-sm outline-0 placeholder:font-normal placeholder:text-base placeholder:leading-5 placeholder:text-hoverCuz focus:text-base focus:text-white"
+                className="w-56 xs:w-70 sm:w-84 lgx:w-96 h-12 pl-3 border-2 border-white rounded-sm outline-0 placeholder:font-normal placeholder:text-base placeholder:leading-5 placeholder:text-hoverCuz focus:text-base focus:text-white"
               />
               <button className="ml-2 lgx:ml-6 px-6 lgx:px-8 py-4 rounded-full bg-secondary cursor-pointer font-semibold text-sm text-white">Subscribe</button>
             </div>

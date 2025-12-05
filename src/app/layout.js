@@ -1,8 +1,8 @@
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Poppins } from "next/font/google";
-import { Providers } from "@/features/providers";
-import { ThemeProviders } from "./ThemeProviders";
+import ReduxProviders from "./xyzProviders/ReduxProviders";
+import { ThemeProviders } from "./xyzProviders/ThemeProviders";
 
 import Header from "@/components/layout/header/Header";
 import Navbar from "@/components/layout/navbar/Navbar";
@@ -24,7 +24,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={cn(`${poppins.className} antialiased flex flex-col min-h-screen`)}>
-        <Providers>
+        <ReduxProviders>
           <ThemeProviders>
             <Header />
             <Navbar />
@@ -34,7 +34,7 @@ export default function RootLayout({ children }) {
             <TopFooter />
             <Footer />
           </ThemeProviders>
-        </Providers>
+        </ReduxProviders>
       </body>
     </html>
   );

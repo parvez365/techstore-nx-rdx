@@ -1,10 +1,13 @@
 import { configureStore } from "@reduxjs/toolkit";
+import { apiProducts } from "./products/apiProducts";
 
-export const store = configureStore({
+const store = configureStore({
   reducer: {
-    product: require("./slices/productSlice").default,
-    cart: require("./slices/cartSlice").default,
-    user: require("./slices/userSlice").default,
-    order: require("./slices/orderSlice").default,
+    [apiProducts.reducerPath]: apiProducts.reducer,
   },
-})
+
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(apiProducts.middleware),
+});
+
+export default store;
