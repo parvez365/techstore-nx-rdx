@@ -112,7 +112,7 @@ const ResponsiveMenu = () => {
 
                 {/* Our deals button */}
                 <div className="flex justify-center">
-                  <button className="w-48 my-3 px-5 py-1.5 cursor-pointer border-2 border-secondary rounded-4xl font-semibold capitalize text-sm text-secondary">
+                  <button className="w-48 my-3 px-5 py-1.5 cursor-pointer border-3 border-secondary rounded-4xl font-semibold capitalize text-sm text-secondary">
                     our deals
                   </button>
                 </div>

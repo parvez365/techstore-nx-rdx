@@ -2,13 +2,17 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { FaArrowLeft } from "react-icons/fa";
+import { useParams, useRouter } from "next/navigation";
 
 import { useGetProductsQuery } from "@/features/products/apiProducts";
 import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
 
-const ProductDetail = async ({ params }) => {
-  const { id } = params;
+const ProductDetail = () => {
+  const router = useRouter();
+  const params = useParams();
+  const id = params.id;
   const { data, isLoading, error } = useGetProductsQuery(id);
 
   // Handle loading state
@@ -26,10 +30,19 @@ const ProductDetail = async ({ params }) => {
   // Handle error state
   if (error) {
     return (
-      <Container className="my-12">
-        <div className="text-center py-12">
-          <h2 className="text-2xl font-bold">Error loading product</h2>
-          <p className="text-red-500 mt-2">{error.message}</p>
+      <Container className="my-12 relative">
+        <div className="text-center p-8 bg-red-50 rounded-lg">
+          <h3 className="text-red-600 text-lg font-semibold mb-2">
+            Error loading product
+          </h3>
+          <p className="text-red-500 mb-4">
+            {error?.message || "Unknown error"}
+          </p>
+          <Link href="/" 
+            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 inline-block"
+          >
+            Go to Homepage
+          </Link>
         </div>
       </Container>
     );
@@ -51,17 +64,21 @@ const ProductDetail = async ({ params }) => {
     );
   }
 
-  const netPrice = product.originalPrice 
-    ? product.originalPrice 
-    : typeof product.price === 'number' 
-    ? `$${(product.price * 1.2).toFixed(2)}`
-    : product.price;
+  const netPrice = product.originalPrice ? product.originalPrice : typeof product.price === 'number' 
+    ? `$${(product.price * 1.2).toFixed(2)}`: product.price;
 
   return (
     <Container className="my-12 relative">
       <div className="w-full mx-auto bg-white px-4 sm:px-6 lg:px-0">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mx-auto max-md:px-2">
           <div>
+            <button 
+              onClick={() => router.back()}
+              className="mt-4 ml-5 text-indigo-600 hover:text-indigo-800 flex items-center gap-2"
+            >
+              <FaArrowLeft size={20} />
+              Back to Products
+            </button>
             <Image
               src={product.images[0] || "/placeholder.png"}
               width={1000}
@@ -116,8 +133,8 @@ const ProductDetail = async ({ params }) => {
               <p className="text-gray-500 text-base font-normal mb-5">
                 {product.description || "No description available."}
                 {product.description && (
-                  <Link href="/" className="text-indigo-600">
-                    more....
+                  <Link href="/not-found" className="ml-1 text-indigo-600">
+                   Read more...
                   </Link>
                 )}
               </p>
