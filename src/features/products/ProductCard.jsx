@@ -13,10 +13,10 @@ const ProductCard = () => {
   return (
     <Container className="my-12">
       {isLoading ? (
-          <div className="flex justify-center items-center h-64">
+          <Flex className="justify-center items-center h-64">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
             <span className="ml-3">Loading products...</span>
-          </div>
+          </Flex>
         ) : error ? (
           <div className="text-center p-8 bg-red-50 rounded-lg">
             <h3 className="text-red-600 text-lg font-semibold mb-2">

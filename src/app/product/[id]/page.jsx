@@ -3,14 +3,13 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { FaArrowLeft } from "react-icons/fa";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 
 import { useGetProductsQuery } from "@/features/products/apiProducts";
 import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
 
 const ProductDetail = () => {
-  const router = useRouter();
   const params = useParams();
   const id = params.id;
   const { data, isLoading, error } = useGetProductsQuery(id);
@@ -69,16 +68,15 @@ const ProductDetail = () => {
 
   return (
     <Container className="my-12 relative">
-      <div className="w-full mx-auto bg-white px-4 sm:px-6 lg:px-0">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mx-auto max-md:px-2">
+      <div className="w-full mx-auto bg-white px-4 sm:px-6 md:px-0">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mx-auto md:px-2">
           <div>
-            <button 
-              onClick={() => router.back()}
-              className="mt-4 ml-5 text-indigo-600 hover:text-indigo-800 flex items-center gap-2"
+            <Link href="/"
+              className="mt-2 sm:mt-4 sm:ml-5 text-indigo-600 hover:text-indigo-800 flex items-center gap-2"
             >
               <FaArrowLeft size={20} />
               Back to Products
-            </button>
+            </Link>
             <Image
               src={product.images[0] || "/placeholder.png"}
               width={1000}
@@ -89,21 +87,21 @@ const ProductDetail = () => {
           </div>
           <div className="data w-full lg:pr-8 pr-0 xl:justify-start justify-center flex items-center max-lg:pb-10 xl:my-2 lg:my-5 my-0">
             <div className="data w-full max-w-xl">
-              <h2 className="font-manrope font-bold text-3xl leading-10 text-gray-900 mb-2 capitalize">
+              <h2 className="font-manrope font-bold text-xl md:text-3xl leading-10 text-gray-900 mb-2 capitalize">
                 {product.title || "Product Title"}
               </h2>
-              <Flex className="mb-6 flex-row items-center gap-12">
+              <div className="mb-6 flex items-center gap-4 md:gap-12">
                 {/* Prices */}
-                <Flex className="items-center justify-center">
-                  <h3 className="font-semibold text-xl text-black">
+                <Flex className="items-center">
+                  <h3 className="font-semibold text-base md:text-xl text-black">
                     ${typeof product.price === 'number' ? product.price.toFixed(2) : product.price}
                   </h3>
-                  <h4 className="ml-4 font-medium text-lg text-black line-through">
+                  <h4 className="ml-3 md:ml-4 font-medium text-lg text-black line-through">
                     {netPrice}
                   </h4>
                 </Flex>
                 <Flex className="items-center gap-2">
-                  <Flex className="items-center gap-1">
+                  <Flex className="items-center gap-0.5">
                     {/* Dynamic star rating */}
                     {[1, 2, 3, 4, 5].map((star) => (
                       <svg
@@ -125,11 +123,11 @@ const ProductDetail = () => {
                       </svg>
                     ))}
                   </Flex>
-                  <span className="pl-2 font-normal leading-7 text-gray-500 text-sm ">
+                  <span className="hidden md:block ml-1 sm:ml-2 font-normal leading-7 text-gray-500 text-sm ">
                     {product.rating || 0} Reviews
                   </span>
                 </Flex>
-              </Flex>
+              </div>
               <p className="text-gray-500 text-base font-normal mb-5">
                 {product.description || "No description available."}
                 {product.description && (

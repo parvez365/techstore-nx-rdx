@@ -103,7 +103,7 @@ const Navbar = () => {
                                                     ))}
                                                   </ul>
                                                 </div>
-                                                <div className="col-span-2 row-span-2"></div>
+                                                {/* <div className="col-span-2 row-span-2"></div> */}
                                               </div>
                                             )}
                                             {/* Inner Hover Menu Part End - 02 */}
@@ -112,7 +112,7 @@ const Navbar = () => {
                                         ))}
                                       </ul>
                                     </div>
-                                    <div className="col-span-6 row-span-4"></div>
+                                    {/* <div className="col-span-6 row-span-4"></div> */}
                                   </div>
                                 )}
                                 {/* Inner Hover Menu Part End - 01 */}
