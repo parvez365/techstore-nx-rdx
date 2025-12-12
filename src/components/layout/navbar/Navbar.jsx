@@ -1,20 +1,20 @@
 "use client";
-import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-
-import { FiSearch, FiShoppingCart } from "react-icons/fi";
+import React, { useState, useRef, useEffect } from "react";
 import { IoCloseSharp } from "react-icons/io5";
+import { FiSearch, FiShoppingCart } from "react-icons/fi";
+import { useSelector } from "react-redux";
 
 import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
 
 import ResponsiveMenu from "./responsive/ResponsiveMenu";
-import ThemeToggle from "@/components/layout/navbar/ThemeToggle";
 import HoverProducts from "./HoverMenu/HoverProducts";
 import HoverSlider from "./HoverMenu/HoverSlider";
-import MenuCart from "./MiniCart/MenuCart";
+import ThemeToggle from "./ThemeToggle";
 import MenuSearch from "./MenuSearch";
+import MenuCart from "./MenuCart";
 import MenuUser from "./MenuUser";
 import MenuData from "./MenuData";
 
@@ -27,6 +27,8 @@ const Navbar = () => {
   let [showSearch, setShowSearch] = useState(false);
   let [cart, setCart] = useState(false);
   let [user, setUser] = useState(false);
+
+  const cartQnt = useSelector((state) => state.cart);
 
   let handleSearch = () => {
     setShowSearch(!showSearch)
@@ -160,11 +162,17 @@ const Navbar = () => {
 
               {/* Shopping Cart Part */}
               <div className="mt-1.5 relative" ref={cartRef}>
-                <span className="absolute -top-2 -right-3 w-4 h-4 rounded-full bg-secondary flex items-center justify-center text-xs text-white">2</span>
-                <button onClick={() => setCart(!cart)} >
+                <span className="absolute -top-2 -right-3 w-4 h-4 rounded-full bg-secondary flex items-center justify-center text-xs text-white">
+                  {cartQnt.cartItems.length}
+                </span>
+                <div onClick={() => setCart(!cart)} 
+                  role="button"
+                  tabIndex={0}
+                  className="cursor-pointer inline-block"
+                >
                   <FiShoppingCart className="text-xl cursor-pointer" />
                   { cart && <MenuCart />}
-                </button>
+                </div>
               </div>
 
               {/* Profile Account Part */}

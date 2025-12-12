@@ -1,14 +1,26 @@
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useDispatch } from "react-redux";
 
-import { useGetProductsQuery } from "./apiProducts";
 import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
 
+import { useGetProductsQuery } from "./ApiProducts";
+import { addToCart, loadCartFromStorage } from "./CartSlice";
+
 const ProductCard = () => {
   const { data, error, isLoading } = useGetProductsQuery();
+  const dispatch = useDispatch();
+
+  useEffect(() =>{
+    dispatch(loadCartFromStorage())
+  },[dispatch])
+
+  const handleAddToCart = (product) => {
+    dispatch(addToCart(product));
+  }
 
   return (
     <Container className="my-12">
@@ -110,10 +122,7 @@ const ProductCard = () => {
                   </h3>
                 </Flex>
                 <div className="absolute left-0 bottom-0 w-full">
-                  <button
-                    onClick={() => {
-                    console.log("Add to cart:", product.id);
-                    }}
+                  <button onClick={() => handleAddToCart(product)}
                     className="w-full py-3.5 border-l border-b border-r border-secondary rounded-b-2xl font-medium text-white text-center bg-blue-600 hover:bg-blue-700 transition-colors cursor-pointer"
                   >
                     Add to Cart

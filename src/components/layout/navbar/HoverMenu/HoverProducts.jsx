@@ -2,14 +2,21 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useDispatch } from "react-redux";
 
-import { useGetProductsQuery } from "@/features/products/apiProducts";
 import Flex from "@/components/layer/Flex";
+
+import { useGetProductsQuery } from "@/features/products/ApiProducts";
+import { addToCart } from "@/features/products/CartSlice";
 
 const HoverProducts = () => {
   const { data, isLoading, isError } = useGetProductsQuery();
-
   const product = data?.products?.slice(0, 4) || [];
+  const dispatch = useDispatch()
+
+  const handleAddToCart = (product) => {
+    dispatch(addToCart(product))
+  }
 
   return (
     <div>
@@ -108,7 +115,7 @@ const HoverProducts = () => {
                 </Flex>
                 <div className="absolute -left-0.25 bottom-0">
                   <button
-                    href="/cart"
+                    onClick={() => handleAddToCart(product)}
                     className="w-56 py-3.5 cursor-pointer text-white font-medium bg-blue-600 hover:bg-blue-700 transition-colors"
                   >
                     Add to Cart

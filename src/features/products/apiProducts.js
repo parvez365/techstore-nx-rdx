@@ -1,8 +1,8 @@
 import API_KEY from "@/server/constant";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-export const apiProducts = createApi({
-  reducerPath: "apiProducts",
+export const ApiProducts = createApi({
+  reducerPath: "products",
   baseQuery: fetchBaseQuery({ baseUrl: `${API_KEY}` }),
   endpoints: (builder) => ({
     getProducts: builder.query({
@@ -11,4 +11,4 @@ export const apiProducts = createApi({
   }),
 });
 
-export const { useGetProductsQuery } = apiProducts;
+export const { useGetProductsQuery } = ApiProducts;

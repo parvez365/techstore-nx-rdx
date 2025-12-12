@@ -9,9 +9,9 @@ import { FaPlus, FaMinus, FaBars, FaXmark } from "react-icons/fa6";
 import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
 
-import ThemeToggle from "@/components/layout/navbar/ThemeToggle";
+import ThemeToggle from "../ThemeToggle";
 import MenuSearch from "../MenuSearch";
-import MenuCart from "../MiniCart/MenuCart";
+import MenuCart from "../MenuCart";
 import MenuUser from "../MenuUser";
 import MenuData from "../MenuData";
 

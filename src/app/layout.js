@@ -1,8 +1,10 @@
 import "./globals.css";
+import "react-toastify/dist/ReactToastify.css";
 import { cn } from "@/lib/utils";
 import { Poppins } from "next/font/google";
-import ReduxProviders from "./xyzProviders/ReduxProviders";
-import { ThemeProviders } from "./xyzProviders/ThemeProviders";
+import { ToastContainer } from "react-toastify";
+import ReduxProviders from "./XyzProviders/ReduxProviders";
+import { ThemeProviders } from "./XyzProviders/ThemeProviders";
 
 import Header from "@/components/layout/header/Header";
 import Navbar from "@/components/layout/navbar/Navbar";
@@ -33,6 +35,7 @@ export default function RootLayout({ children }) {
             </main>
             <TopFooter />
             <Footer />
+            <ToastContainer />
           </ThemeProviders>
         </ReduxProviders>
       </body>
