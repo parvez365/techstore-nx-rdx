@@ -7,7 +7,7 @@ import { useDispatch } from "react-redux";
 import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
 
-import { useGetProductsQuery } from "./ApiProducts";
+import { useGetProductsQuery } from "./apiProducts";
 import { addToCart, loadCartFromStorage } from "./CartSlice";
 
 const ProductCard = () => {

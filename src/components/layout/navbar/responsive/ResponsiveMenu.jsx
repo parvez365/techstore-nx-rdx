@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
+import { useSelector } from "react-redux";
 import { FiShoppingCart } from "react-icons/fi";
 import { FaPlus, FaMinus, FaBars, FaXmark } from "react-icons/fa6";
 
@@ -23,6 +24,8 @@ const ResponsiveMenu = () => {
   const [menu, setMenu] = useState(false);
   const [cart, setCart] = useState(false);
   const [user, setUser] = useState(false);
+
+  const cartQnt = useSelector((state) => state.cart);
 
   const [openMenuId, setOpenMenuId] = useState(null);
   const [contentHeights, setContentHeights] = useState({});
@@ -129,12 +132,17 @@ const ResponsiveMenu = () => {
               {/* Shopping Cart Part */}
               <div ref={cartRef} className="mt-1.5 relative">
                 <span className="absolute -top-2 -right-3 w-4 h-4 rounded-full bg-fieldCuz flex items-center justify-center text-secondary text-xs">
-                  2
+                  {cartQnt.cartItems.length}
                 </span>
-                <button onClick={() => setCart(!cart)} >
+                <div 
+                  onClick={() => setCart(!cart)}
+                  role="button"
+                  tabIndex={0}
+                  className="cursor-pointer inline-block"
+                >
                   <FiShoppingCart className="text-xl cursor-pointer" />
                   { cart && <MenuCart />}
-                </button>
+                </div>
               </div>
 
               {/* Profile Account Part */}

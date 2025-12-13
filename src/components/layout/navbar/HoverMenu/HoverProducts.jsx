@@ -6,7 +6,7 @@ import { useDispatch } from "react-redux";
 
 import Flex from "@/components/layer/Flex";
 
-import { useGetProductsQuery } from "@/features/products/ApiProducts";
+import { useGetProductsQuery } from "@/features/products/apiProducts";
 import { addToCart } from "@/features/products/CartSlice";
 
 const HoverProducts = () => {

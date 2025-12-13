@@ -137,7 +137,9 @@ const Navbar = () => {
 
                   </li>
                 ))}
-                <button className="hidden lgx:block lgx:ml-2 px-3 lgx:px-5 py-1.5 border-3 border-secondary rounded-4xl font-semibold capitalize text-xs lgx:text-sm text-secondary cursor-pointer">our deals</button>
+                <button className="hidden lgx:block lgx:ml-2 px-3 lgx:px-5 py-1.5 border-3 border-secondary rounded-4xl font-semibold capitalize text-xs lgx:text-sm text-secondary cursor-pointer">
+                  our deals
+                </button>
               </ul>
             </div>
             <Flex className="items-center gap-4 lgx:gap-6">
@@ -165,7 +167,8 @@ const Navbar = () => {
                 <span className="absolute -top-2 -right-3 w-4 h-4 rounded-full bg-secondary flex items-center justify-center text-xs text-white">
                   {cartQnt.cartItems.length}
                 </span>
-                <div onClick={() => setCart(!cart)} 
+                <div
+                  onClick={() => setCart(!cart)} 
                   role="button"
                   tabIndex={0}
                   className="cursor-pointer inline-block"

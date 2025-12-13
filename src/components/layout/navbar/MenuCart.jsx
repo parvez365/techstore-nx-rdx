@@ -40,7 +40,7 @@ const MenuCart = () => {
                 <p className="text-gray-600 text-lg mb-6">Your cart is currently empty</p>
                 <div>
                   <Link href="/"
-                    className="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-800 transition-colors font-medium"
+                    className="inline-flex items-center gap-2 font-medium text-indigo-600 hover:text-indigo-800 transition-colors"
                   >
                     <FaArrowLeft size={20} />
                     Back to Products
