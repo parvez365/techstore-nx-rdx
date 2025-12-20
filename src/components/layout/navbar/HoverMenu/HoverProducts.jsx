@@ -9,9 +9,9 @@ import Flex from "@/components/layer/Flex";
 import { useGetProductsQuery } from "@/features/products/apiProducts";
 import { addToCart } from "@/features/products/CartSlice";
 
-const HoverProducts = () => {
+const HoverProducts = ({ startLimit, endLimit }) => {
   const { data, isLoading, isError } = useGetProductsQuery();
-  const product = data?.products?.slice(0, 4) || [];
+  const product = data?.products?.slice(startLimit, endLimit) || [];
   const dispatch = useDispatch()
 
   const handleAddToCart = (product) => {

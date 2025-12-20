@@ -13,14 +13,13 @@ const CartSlice = createSlice({
   reducers: {
     addToCart(state, action) {
       const newItem = action.payload;
-      const existingItem = state.cartItems.find(
-              (item) => item.id === newItem.id
-            );
+      const existingItem = state.cartItems.find((item) => item.id === newItem.id);
 
       if (!existingItem) {
         state.cartItems.push({
           id: newItem.id,
           title: newItem.title,
+          description: newItem.description,
           price: newItem.price,
           images: newItem.images || newItem.image,
           quantity: 1,
@@ -44,9 +43,7 @@ const CartSlice = createSlice({
     
     removeFromCart(state, action) {
       const id = action.payload;
-      const existingItem = state.cartItems.findIndex(
-             (item) => item.id === id
-            );
+      const existingItem = state.cartItems.find((item) => item.id === id);
 
       if (existingItem) {
         state.totalQuantity--;
@@ -68,6 +65,35 @@ const CartSlice = createSlice({
         localStorage.setItem("cartItems", JSON.stringify(state.cartItems))
       }
     },
+
+    removeItemCompletely(state, action) {
+      const id = action.payload;
+      const existingItemIndex = state.cartItems.findIndex((item) => item.id === id);
+
+      if (existingItemIndex !== -1) {
+        const existingItem = state.cartItems[existingItemIndex];
+        
+        state.totalQuantity -= existingItem.quantity;
+        state.totalAmount -= existingItem.totalPrice;
+        state.cartItems.splice(existingItemIndex, 1);
+        
+        toast.info("Product removed from cart!", {
+          position: 'bottom-left'
+        });
+
+        localStorage.setItem("cartItems", JSON.stringify(state.cartItems));
+      }
+    },
+
+    clearCart(state) {
+      state.cartItems = [];
+      state.totalQuantity = 0;
+      state.totalAmount = 0;
+      localStorage.removeItem("cartItems");
+      toast.info("Cart cleared!", {
+        position: 'bottom-left'
+      });
+    },
     
     loadCartFromStorage(state) {
       if (typeof window !== 'undefined') {
@@ -82,6 +108,6 @@ const CartSlice = createSlice({
     }
   },
 })
-export const { addToCart, removeFromCart, loadCartFromStorage} = CartSlice.actions;
+export const { addToCart, removeFromCart, removeItemCompletely, clearCart, loadCartFromStorage} = CartSlice.actions;
 
 export default CartSlice.reducer;

@@ -47,7 +47,7 @@ const Header = () => {
           <div className="flex items-center justify-center gap-1.5">
             <p className="hidden lg:block font-semibold text-xs text-[#ACACAC]">Visit our showroom in South Keranigonj, Dhaka-1310</p>
             <Link href="/contact" className="relative font-semibold text-xs text-white hover:text-fieldCuz">
-              <span className="absolute w-17 h-0.5 -bottom-1 rounded-sm bg-white"></span>
+              <span className="absolute w-16.75 h-0.5 -bottom-1 rounded-sm bg-white"></span>
                 Contact Us
             </Link>
           </div>

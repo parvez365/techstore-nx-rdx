@@ -1,21 +1,30 @@
 'use client';
-import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 import { FaMoon, FaSun } from "react-icons/fa";
 
 const ThemeToggle = () => {
+  const [mounted, setMounted] = useState(false);
   const {theme, setTheme} = useTheme();
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const handleToggle = () => {
-    setTheme(theme === "light" ? "dark" : "light");
+    setTheme(theme === "dark" ? "light" : "dark");
   };
+
+  if (!mounted) {
+    return <div className="hidden xs:block w-5 h-5 transition"></div>;
+  }
   
   return (
     <button className="hidden xs:block" onClick={handleToggle} suppressHydrationWarning>
-      { theme === "light" ? (
-          <FaMoon size={18} className="text-darkCuz cursor-pointer" />
-        ) : ( 
-          <FaSun size={20} className="text-white cursor-pointer" />
+      { theme === "dark" ? (
+        <FaSun size={20} className="text-fieldCuz cursor-pointer" />
+      ) : ( 
+        <FaMoon size={18} className="text-darkCuz cursor-pointer" />
         )
       }
     </button>

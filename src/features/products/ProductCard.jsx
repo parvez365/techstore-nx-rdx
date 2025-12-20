@@ -1,10 +1,9 @@
 "use client";
-import React, { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import React, { useEffect } from "react";
 import { useDispatch } from "react-redux";
 
-import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
 
 import { useGetProductsQuery } from "./apiProducts";
@@ -12,6 +11,7 @@ import { addToCart, loadCartFromStorage } from "./CartSlice";
 
 const ProductCard = () => {
   const { data, error, isLoading } = useGetProductsQuery();
+  const products = data?.products?.slice(0, 10) || [];
   const dispatch = useDispatch();
 
   useEffect(() =>{
@@ -23,7 +23,7 @@ const ProductCard = () => {
   }
 
   return (
-    <Container className="my-12">
+    <div>
       {isLoading ? (
           <Flex className="justify-center items-center h-64">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
@@ -46,7 +46,7 @@ const ProductCard = () => {
           </div>
         ) : (
           <Flex className="flex-wrap items-center justify-center gap-6">
-            {data.products.slice(0, 10).map((product) => (
+            {products.map((product) => (
               <div key={product.id}
                 className="w-75 p-6.5 rounded-2xl border border-borderCuz relative bg-white hover:shadow-lg transition-shadow duration-300"
               >
@@ -72,10 +72,10 @@ const ProductCard = () => {
                     <Image
                       src={product.images[0]}
                       alt={product.title}
+                      loading="lazy"
                       width={220}
                       height={200}
                       className="object-cover rounded-lg hover:scale-110 transition-all duration-700"
-                      loading="lazy"
                     />
                   </Link>
                 </div>
@@ -133,7 +133,7 @@ const ProductCard = () => {
           </Flex>
         )
       }
-    </Container>
+    </div>
   );
 };
 

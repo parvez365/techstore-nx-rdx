@@ -1,56 +1,148 @@
 "use client"
 import React from 'react';
 import Link from 'next/link';
-import { useSelector } from 'react-redux';
+import Image from 'next/image';
 import { FaArrowLeft } from 'react-icons/fa';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Container from '@/components/layer/Container';
+import Flex from '@/components/layer/Flex';
+
+import { addToCart, clearCart, removeFromCart, removeItemCompletely } from '@/features/products/CartSlice';
 
 const Cart = () => {
-  const cart = useSelector((state) => state.cart)
+  const cart = useSelector((state) => state.cart);
+  const dispatch = useDispatch();
+  
+  const subtotal = cart.cartItems.reduce(
+    (total, item) => total + (item.price * item.quantity), 0
+  );
+
+  const handleIncrement = (item) => {
+    dispatch(addToCart(item));
+  };
+
+  const handleDecrement = (id) => {
+    dispatch(removeFromCart(id));
+  };
+
+  const handleRemoveItem = (id) => {
+    dispatch(removeItemCompletely(id));
+  };
+
   return (
-    <Container className="my-12 text-center">
-      <h2 className="text-2xl font-bold mb-6">Shopping Cart</h2>
-      {
-        cart.cartItems.length === 0 ? (
-         <div className="text-center py-12">
-          <p className="text-gray-600 text-lg mb-6">Your cart is currently empty</p>
-          <div>
-            <Link href="/"
-              className="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-800 transition-colors font-medium"
-            >
-              <FaArrowLeft size={20} />
-              Back to Products
+    <Container className="my-8">
+      <h2 className="text-2xl font-bold mb-8 text-center underline">Shopping Cart</h2>
+      {/* Header row */}
+      <Flex className='justify-between items-center py-3 px-8 border-b border-borderCuz'>
+        <div className='w-94 text-start'>
+          <h2 className='font-medium text-base leading-6 uppercase tracking-wider'>Product</h2>
+        </div>
+        <h2 className='font-medium text-base leading-6 uppercase tracking-wider'>Price</h2>
+        <h2 className='font-medium text-base leading-6 uppercase tracking-wider'>Quantity</h2>
+        <h2 className='font-medium text-base leading-6 uppercase tracking-wider'>Total</h2>
+      </Flex>
+      <div>
+        { cart.cartItems.length === 0 ? (
+            <div className="py-10 text-center border-b border-borderCuz">
+              <p className=" mb-5 text-lg text-gray-600">Your cart is currently empty</p>
+              <Link href="/" className="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-800 transition-colors font-medium">
+                <FaArrowLeft size={20} />
+                  Back to Products
+              </Link>
+            </div>
+          ) : (
+            <div>
+              {/* Cart items */}
+              {cart.cartItems.map((item) => (
+                <Flex key={item.id} className="items-center justify-between py-4 px-6 border-b border-borderCuz">
+                  {/* Product column */}
+                  <Flex className='items-center max-w-96 relative'>
+                    <Image
+                      src={item.images[0]}
+                      alt={item.title}
+                      width={80}
+                      height={80}
+                      className="rounded-lg object-cover bg-fieldCuz"
+                    />
+                    <div className='ml-3'>
+                      <div>
+                        <h4 className="font-medium text-lg truncate max-w-xs">
+                          {item.title}
+                        </h4>
+                        <p className="mt-1.5 font-normal text-sm max-w-xs line-clamp-2 text-gray-600">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="absolute top-50% -right-20">
+                      <button onClick={() => handleRemoveItem(item.id)} className="py-1 px-2 rounded-sm border border-borderCuz text-sm text-red-600 hover:text-red-800">
+                        Remove
+                      </button>
+                    </div>
+                  </Flex>
+                  
+                  {/* Price column */}
+                  <div className="text-center">
+                    <p className="font-semibold text-lg text-secondary">
+                      ${item.price.toFixed(2)}
+                    </p>
+                  </div>
+                  
+                  {/* Quantity column - Need to add quantity controls */}
+                  <div className="text-center">
+                    <div className="flex items-center justify-center space-x-2">
+                      <button onClick={() => handleDecrement(item.id)} className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50"
+                        disabled={item.quantity <= 1}
+                      >
+                        -
+                      </button>
+                      <span className="font-medium">
+                        {item.quantity}
+                      </span>
+                      <button onClick={() => handleIncrement(item)} className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50">
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  
+                  {/* Total column */}
+                  <div className="text-end">
+                    <p className="font-semibold text-lg text-secondary">
+                      ${((item.price || 0) * item.quantity).toFixed(2)}
+                    </p>
+                  </div>
+                </Flex>
+              ))}
+            </div>
+          )
+        }
+        
+        {/* Summary section - Only show if cart has items */}
+        <Flex className='mt-3 justify-end'>
+          <div className="w-92 p-6 rounded-lg text-center bg-gray-50">
+            <Flex className="mb-4 justify-between items-center">
+              <h3 className="font-semibold text-lg text-black">Subtotal:</h3>
+              <span className="font-bold text-xl text-secondary">
+                ${cart.cartItems.length > 0 ? cart.cartItems.reduce((total, item) => total + (item.price * item.quantity), 0).toFixed(2) : "0.00"}
+              </span>
+            </Flex>
+            <p className="mb-4 text-sm text-gray-600">Taxes and shipping calculated at checkout</p>
+            <Link href="/checkout" className="block">
+              <button className="w-full h-12 bg-secondary rounded-[48px] font-semibold text-white hover:bg-secondary/90 transition-colors">
+                Check Out
+              </button>
             </Link>
+            <div className="mt-6">
+              <Link href="/" className="inline-flex items-center gap-2 font-medium text-indigo-600 hover:text-indigo-800 transition-colors">
+                <FaArrowLeft size={18} />
+                  Continue Shopping
+              </Link>
+            </div>
           </div>
-         </div>
-        ) : (
-         <div>
-          {/* Cart items will go here */}
-          <div className="mb-4">
-            <p className="text-lg">
-              You have {cart.cartItems.length} item{cart.cartItems.length !== 1 ? 's' : ''} in your cart
-            </p>
-          </div>
-          
-          {/* You can add:
-            1. Cart items list
-            2. Total calculation
-            3. Checkout button
-          */}
-          
-          <div className="mt-8">
-            <Link 
-              href="/"
-              className="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-800 transition-colors"
-            >
-              <FaArrowLeft size={20} />
-              Continue Shopping
-            </Link>
-          </div>
-         </div>
-        )
-      }
+        
+        </Flex>
+      </div>
     </Container>
   )
 }

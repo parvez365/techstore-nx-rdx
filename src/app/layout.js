@@ -17,7 +17,7 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: "Tech_store",
+  title: "tech_store",
   description: "Tech store E-commerce app",
   icons: {icon: "/logo.svg" },
 };

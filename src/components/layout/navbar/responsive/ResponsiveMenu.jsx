@@ -1,11 +1,11 @@
 "use client";
-import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-
-import { useSelector } from "react-redux";
-import { FiShoppingCart } from "react-icons/fi";
+import { usePathname } from "next/navigation";
+import React, { useState, useRef, useEffect } from "react";
 import { FaPlus, FaMinus, FaBars, FaXmark } from "react-icons/fa6";
+import { FiShoppingCart } from "react-icons/fi";
+import { useSelector } from "react-redux";
 
 import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
@@ -26,6 +26,11 @@ const ResponsiveMenu = () => {
   const [user, setUser] = useState(false);
 
   const cartQnt = useSelector((state) => state.cart);
+  const pathname = usePathname();
+
+  const isActive = (path) => {
+    return pathname === path || (path !== "/" && pathname.startsWith(path))
+  }
 
   const [openMenuId, setOpenMenuId] = useState(null);
   const [contentHeights, setContentHeights] = useState({});
@@ -81,7 +86,9 @@ const ResponsiveMenu = () => {
                 {navbarMenu.map((item) => (
                   <li key={item.id}>
                     <button onClick={() => handleMenuToggle(item.id)} className="flex items-center justify-between w-58 overflow-hidden">
-                      <Link href={item.path} className="px-4 py-3 font-semibold text-sm text-black cursor-pointer">
+                      <Link href={item.path} 
+                        className={`px-4 py-3 font-semibold text-sm cursor-pointer ${isActive(item.path) ? 'text-secondary' : 'text-black'}`}
+                      >
                         {item.name}
                       </Link>
                       <div className="text-black cursor-pointer">
@@ -100,7 +107,11 @@ const ResponsiveMenu = () => {
                             <ul>
                               {item.hoverMenuList.map((subItem) => (
                                 <li key={subItem.id} className="w-full px-6 py-2">
-                                  <Link href={subItem.path} onClick={() => {setMenu(false), setOpenMenuId(null)}} className="font-semibold text-sm cursor-pointer">
+                                  <Link 
+                                    href={subItem.path} 
+                                    onClick={() => {setMenu(false), setOpenMenuId(null)}}
+                                    className={`font-semibold text-sm cursor-pointer ${isActive(subItem.path) ? 'text-secondary' : ''}`}
+                                  >
                                     {subItem.name}
                                   </Link>
                                 </li>

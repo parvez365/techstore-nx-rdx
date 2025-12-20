@@ -1,17 +1,23 @@
 "use client"
-import React, { useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { FaArrowLeft, FaEdit } from "react-icons/fa";
 import { FaCircleXmark } from "react-icons/fa6";
 
 import Flex from "@/components/layer/Flex";
 
 import paypal from "@/assets/icons/paypal.png";
+import { removeItemCompletely } from "@/features/products/CartSlice";
 
 const MenuCart = () => {
   const cart = useSelector((state) => state.cart);
+  const dispatch = useDispatch();
+
+  const handleRemoveItem = (id) => {
+    dispatch(removeItemCompletely(id));
+  };
 
   const subtotal = cart.cartItems.reduce(
     (total, item) => total + (item.price * item.quantity), 0
@@ -24,7 +30,7 @@ const MenuCart = () => {
         
         <div className="text-center pb-5 border-b-1 border-borderCuz">
           <p className="font-normal text-sm text-hoverCuz">
-            {cart.cartItems.length} item{cart.cartItems.length !== 1 ? 's' : ''} in cart
+            {cart.cartItems.length} item{cart.cartItems.length !== 0 ? cart.cartItems.length !== 1 ? "s" : "" : ''} in cart
           </p>
           <Link href="/cart" className="flex justify-center">
             <h4 className="w-60 h-10 mt-3 border-2 border-secondary rounded-[48px] flex justify-center items-center font-semibold text-sm text-secondary">
@@ -33,36 +39,30 @@ const MenuCart = () => {
           </Link>
         </div>
             
-        <div>
-          {
-            cart.cartItems.length === 0 ? (
-              <div className="text-center py-12">
-                <p className="text-gray-600 text-lg mb-6">Your cart is currently empty</p>
-                <div>
-                  <Link href="/"
-                    className="inline-flex items-center gap-2 font-medium text-indigo-600 hover:text-indigo-800 transition-colors"
-                  >
-                    <FaArrowLeft size={20} />
+          {cart.cartItems.length === 0 ? (
+              <div className="py-10 text-center border-b border-borderCuz">
+                <p className="text-gray-600 text-base mb-4">Your cart is currently empty</p>
+                <Link href="/" className="inline-flex items-center gap-2 font-medium text-indigo-600 hover:text-indigo-800 transition-colors">
+                  <FaArrowLeft size={20} />
                     Back to Products
-                  </Link>
-                </div>
+                </Link>
               </div>
             ) : (
               cart.cartItems.map((item) => (
                 <div key={item.id || item._id} className="p-4 relative border-b-1 border-borderCuz">
                   <Flex className="items-center gap-1.5">
-                    <h2 className="text-black">{item.quantity} X</h2>
+                    <h2 className="w-5 text-black">{item.quantity}x</h2>
                     <div className="bg-white">
                       <Image 
-                        src={item.images[0] || null}
+                        src={item.images[0]}
                         alt={item.title}
-                        width={60}
-                        height={56}
-                        className="rounded-2xl"
+                        width={64}
+                        height={60}
+                        className="object-cover rounded-2xl"
                       />
                     </div>
-                    <Link href={`/product/${item.id || item._id}`} className="w-42 text-start">
-                      <h4 className="font-normal text-lg leading-6 text-black">
+                    <Link href="/cart" className="w-42 text-start">
+                      <h4 className="font-normal text-base text-black">
                         {item.title}
                       </h4>
                       {/* <p className="font-semibold text-sm text-secondary">
@@ -70,9 +70,9 @@ const MenuCart = () => {
                       </p> */}
                     </Link>
                   </Flex>
-                  <div className="absolute top-4.5 right-3.5">
-                    {/* Remove item button - you'll need to implement the remove functionality */}
-                    <button className="flex mb-1.5 text-gray-400 hover:text-red-500 transition-colors">
+                  <div className="absolute top-4 right-3 flex flex-col gap-1.5">
+                    {/* Remove item button */}
+                    <button onClick={() => handleRemoveItem(item.id)} className="text-gray-400 hover:text-red-500 transition-colors">
                       <FaCircleXmark size={20} />
                     </button>
                     {/* Edit item button - you'll need to implement the edit functionality */}
@@ -84,7 +84,6 @@ const MenuCart = () => {
               ))
             )
           }
-        </div>
             
         <div>
           <div className="mt-4 mb-3.5">

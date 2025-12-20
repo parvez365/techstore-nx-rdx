@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import React, { useState, useRef, useEffect } from "react";
-import { IoCloseSharp } from "react-icons/io5";
 import { FiSearch, FiShoppingCart } from "react-icons/fi";
+import { IoCloseSharp } from "react-icons/io5";
 import { useSelector } from "react-redux";
 
 import Container from "@/components/layer/Container";
@@ -29,6 +30,11 @@ const Navbar = () => {
   let [user, setUser] = useState(false);
 
   const cartQnt = useSelector((state) => state.cart);
+  const pathname = usePathname();
+
+  const isActive = (path) => {
+    return pathname === path || (path !== "/" && pathname.startsWith(path))
+  }
 
   let handleSearch = () => {
     setShowSearch(!showSearch)
@@ -65,7 +71,9 @@ const Navbar = () => {
               <ul className="flex items-center justify-between">
                 {navbarMenu.map((item) => (
                   <li key={item.id} className="group">
-                    <Link href={item.path} className="mx-1.5 px-0.75 lgx:px-1.5 py-6 font-semibold text-[13px] lgx:text-sm">
+                    <Link href={item.path} 
+                      className={`mx-1.5 px-0.75 lgx:px-1.5 py-6 font-semibold text-[13px] lgx:text-sm cursor-pointer ${ isActive(item.path) ? 'text-secondary' : '' }`}
+                    >
                       {item.name}
                     </Link>
 
@@ -76,36 +84,44 @@ const Navbar = () => {
                           <ul>
                             {item.hoverMenuList.map((i) => (
                               <li key={i.id} className="group/inner_01 w-full p-4 hover:bg-gray-100">
-                                <Link href={i.path} className="font-semibold text-[13px] lgx:text-sm leading-0 text-black cursor-pointer">
+                                <Link href={i.path} 
+                                  className={`font-semibold text-[13px] lgx:text-sm leading-0 cursor-pointer ${ isActive(i.path) ? 'text-secondary' : '' }`}
+                                >
                                   {i.name}
                                 </Link>
 
                                 {/* Inner Hover Menu Part Start - 01 */}
                                 {i.innerHoverMenuList_01 && (
-                                  <div className="grid grid-cols-8 grid-rows-4 w-240 h-101.5 group-hover/inner_01:opacity-100 opacity-0 group-hover/inner_01:visible invisible absolute top-0 left-64 lgx:left-79.75 z-30">
+                                  <div className="grid grid-cols-8 grid-rows-4 w-239.5 h-101.5 group-hover/inner_01:opacity-100 opacity-0 group-hover/inner_01:visible invisible absolute top-0 left-64 lgx:left-79.75 z-30">
                                     <div className="col-span-2 row-span-4 bg-fieldCuz border-r border-borderCuz">
                                       <ul>
                                         {i.innerHoverMenuList_01.map((inner_01) => (
                                           <li key={inner_01.id} className="group/inner_02 w-full p-4 hover:bg-gray-100 relative">
-                                            <Link href={inner_01.path} className="font-semibold text-[13px] lgx:text-sm text-black cursor-pointer">
+                                            <Link href={inner_01.path} 
+                                              className={`font-semibold text-[13px] lgx:text-sm cursor-pointer ${ isActive(inner_01.path) ? 'text-secondary' : '' }`}
+                                            >
                                               {inner_01.name}
                                             </Link>
 
                                             {/* Inner Hover Menu Part Start - 02 */}
                                             {inner_01.innerHoverMenuList_02 && (
-                                              <div className="grid grid-cols-4 grid-rows-2 w-120 h-101.5 group-hover/inner_02:opacity-100 opacity-0 group-hover/inner_02:visible invisible absolute top-0 left-59.75 z-30">
+                                              <div className="grid grid-cols-6 grid-rows-2 w-179.25 h-101.5 group-hover/inner_02:opacity-100 opacity-0 group-hover/inner_02:visible invisible absolute top-0 left-59.75 z-30">
                                                 <div className="col-span-2 row-span-2 bg-fieldCuz border-l border-r border-borderCuz">
                                                   <ul>
                                                     {inner_01.innerHoverMenuList_02.map((inner_02) => (
                                                       <li key={inner_02.id} className="p-4 hover:bg-gray-100">
-                                                        <Link href={inner_02.path} className="font-semibold text-[13px] lgx:text-sm text-black cursor-pointer">
+                                                        <Link href={inner_02.path} 
+                                                          className={`font-semibold text-[13px] lgx:text-sm cursor-pointer ${ isActive(inner_02.path) ? 'text-secondary' : '' }`}
+                                                        >
                                                           {inner_02.name}
                                                         </Link>
                                                       </li>
                                                     ))}
                                                   </ul>
                                                 </div>
-                                                {/* <div className="col-span-2 row-span-2"></div> */}
+                                                <div className="col-span-4 row-span-2">
+                                                  <HoverProducts startLimit={2} endLimit={4} />
+                                                </div>
                                               </div>
                                             )}
                                             {/* Inner Hover Menu Part End - 02 */}
@@ -114,7 +130,9 @@ const Navbar = () => {
                                         ))}
                                       </ul>
                                     </div>
-                                    {/* <div className="col-span-6 row-span-4"></div> */}
+                                    <div className="col-span-6 row-span-4">
+                                      <HoverProducts startLimit={1} endLimit={4} />
+                                    </div>
                                   </div>
                                 )}
                                 {/* Inner Hover Menu Part End - 01 */}
@@ -124,7 +142,7 @@ const Navbar = () => {
                           </ul>
                         </div>
                         <div className="col-span-6 row-span-5">
-                          <HoverProducts />
+                          <HoverProducts startLimit={0} endLimit={4} />
                         </div>
 
                         {/* Hover BrandLogo slider part */}
@@ -160,7 +178,7 @@ const Navbar = () => {
               </div>
 
               {/* Dark ThemeToggle Part */}
-              <ThemeToggle />  
+              <ThemeToggle />
 
               {/* Shopping Cart Part */}
               <div className="mt-1.5 relative" ref={cartRef}>
@@ -171,7 +189,7 @@ const Navbar = () => {
                   onClick={() => setCart(!cart)} 
                   role="button"
                   tabIndex={0}
-                  className="cursor-pointer inline-block"
+                  className="inline-block"
                 >
                   <FiShoppingCart className="text-xl cursor-pointer" />
                   { cart && <MenuCart />}
@@ -179,7 +197,7 @@ const Navbar = () => {
               </div>
 
               {/* Profile Account Part */}
-              <div className="ml-2 flex items-center justify-center w-9 h-9 rounded-full border-3 border-Tone" ref={userRef}>
+              <div className="ml-2 flex items-center justify-center w-9 h-9 rounded-full border-3 border-borderCuz" ref={userRef}>
                 <button onClick={() => setUser(!user)} >
                   <Image src={prvz} alt="User Profile" className="w-8.75 h-8.75 rounded-full p-0.5 cursor-pointer" />
                   { user && <MenuUser /> }
