@@ -22,7 +22,7 @@ const ThemeToggle = () => {
   return (
     <button className="hidden xs:block" onClick={handleToggle} suppressHydrationWarning>
       { theme === "dark" ? (
-        <FaSun size={20} className="text-fieldCuz cursor-pointer" />
+        <FaSun size={20} className="text-darkCuz cursor-pointer" />
       ) : ( 
         <FaMoon size={18} className="text-darkCuz cursor-pointer" />
         )

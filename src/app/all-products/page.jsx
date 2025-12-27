@@ -1,8 +1,9 @@
 import React from 'react';
+import Container from '@/components/layer/Container';
 
 const allProducts = () => {
   return (
-    <div>all-products</div>
+    <Container>all-products</Container>
   )
 }
 

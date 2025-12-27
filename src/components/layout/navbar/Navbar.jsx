@@ -1,21 +1,21 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import React, { useState, useRef, useEffect } from "react";
 import { FiSearch, FiShoppingCart } from "react-icons/fi";
+import { usePathname } from "next/navigation";
 import { IoCloseSharp } from "react-icons/io5";
 import { useSelector } from "react-redux";
 
-import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
 
+import Header from "../header/Header";
 import ResponsiveMenu from "./responsive/ResponsiveMenu";
-import HoverProducts from "./HoverMenu/HoverProducts";
+import ProductCard from "@/features/products/ProductCard";
 import HoverSlider from "./HoverMenu/HoverSlider";
 import ThemeToggle from "./ThemeToggle";
 import MenuSearch from "./MenuSearch";
-import MenuCart from "./MenuCart";
+import MiniCart from "./MiniCart";
 import MenuUser from "./MenuUser";
 import MenuData from "./MenuData";
 
@@ -40,29 +40,39 @@ const Navbar = () => {
     setShowSearch(!showSearch)
   }
 
-  const cartRef = useRef(null)
-  const userRef = useRef(null)
+  const cartContainerRef = useRef(null)
+  const userContainerRef = useRef(null)
 
   useEffect(()=>{
     const handleClose = function (e) {
-      if (cartRef.current && !cartRef.current.contains(e.target)) {
+      if (cartContainerRef.current && !cartContainerRef.current.contains(e.target)) {
         setCart(false)
       }
-      if (userRef.current && !userRef.current.contains(e.target)) {
+      if (userContainerRef.current && !userContainerRef.current.contains(e.target)) {
         setUser(false)
       }
     }
     document.addEventListener("click", handleClose);
-     return () => {
+    return () => {
       document.removeEventListener("click", handleClose);
     };
-  },[])
+  },[setCart,setUser]);
+
+  const handleCartClick = () => {
+    setCart(!cart)
+  }
+
+  const handleUserClick = () => {
+    setUser(!user)
+  }
 
   return (
    <>
-    <div className="hidden lg:block">
-      <nav className="sticky top-0 border-t border-b border-borderCuz z-40">
-        <Container className=" relative">
+    <div className="hidden lg:block fixed top-0 w-full z-40">
+      <Header />
+      {/* Navbar Part Start */}
+      <nav className="bg-fieldCuz border-t border-b border-borderCuz">
+        <div className="max-w-7xl mx-auto px-1 relative">
           <div className="py-1.5 flex items-center justify-between">
             <Link href="/" className="px-1 py-2">
               <Image src={Logo} alt="Navbar Logo" />
@@ -72,7 +82,7 @@ const Navbar = () => {
                 {navbarMenu.map((item) => (
                   <li key={item.id} className="group">
                     <Link href={item.path} 
-                      className={`mx-1.5 px-0.75 lgx:px-1.5 py-6 font-semibold text-[13px] lgx:text-sm cursor-pointer ${ isActive(item.path) ? 'text-secondary' : '' }`}
+                      className={`mx-1.5 px-0.75 lgx:px-1.5 py-6 font-semibold text-[13px] lgx:text-sm text-black cursor-pointer ${ isActive(item.path) ? 'text-secondary' : '' }`}
                     >
                       {item.name}
                     </Link>
@@ -85,33 +95,33 @@ const Navbar = () => {
                             {item.hoverMenuList.map((i) => (
                               <li key={i.id} className="group/inner_01 w-full p-4 hover:bg-gray-100">
                                 <Link href={i.path} 
-                                  className={`font-semibold text-[13px] lgx:text-sm leading-0 cursor-pointer ${ isActive(i.path) ? 'text-secondary' : '' }`}
+                                  className={`font-semibold text-[13px] lgx:text-sm text-black cursor-pointer ${ isActive(i.path) ? 'text-secondary' : '' }`}
                                 >
                                   {i.name}
                                 </Link>
 
                                 {/* Inner Hover Menu Part Start - 01 */}
                                 {i.innerHoverMenuList_01 && (
-                                  <div className="grid grid-cols-8 grid-rows-4 w-239.5 h-101.5 group-hover/inner_01:opacity-100 opacity-0 group-hover/inner_01:visible invisible absolute top-0 left-64 lgx:left-79.75 z-30">
-                                    <div className="col-span-2 row-span-4 bg-fieldCuz border-r border-borderCuz">
+                                  <div className="grid grid-cols-8 grid-rows-4 w-189 lgx:w-239.5 h-101.5 bg-fieldCuz group-hover/inner_01:opacity-100 opacity-0 group-hover/inner_01:visible invisible absolute top-0 left-63 lgx:left-79.75 z-30">
+                                    <div className="col-span-3 lgx:col-span-2 row-span-4 bg-fieldCuz border-r border-borderCuz">
                                       <ul>
                                         {i.innerHoverMenuList_01.map((inner_01) => (
                                           <li key={inner_01.id} className="group/inner_02 w-full p-4 hover:bg-gray-100 relative">
                                             <Link href={inner_01.path} 
-                                              className={`font-semibold text-[13px] lgx:text-sm cursor-pointer ${ isActive(inner_01.path) ? 'text-secondary' : '' }`}
+                                              className={`font-semibold text-[13px] lgx:text-sm text-black cursor-pointer ${ isActive(inner_01.path) ? 'text-secondary' : '' }`}
                                             >
                                               {inner_01.name}
                                             </Link>
 
                                             {/* Inner Hover Menu Part Start - 02 */}
                                             {inner_01.innerHoverMenuList_02 && (
-                                              <div className="grid grid-cols-6 grid-rows-2 w-179.25 h-101.5 group-hover/inner_02:opacity-100 opacity-0 group-hover/inner_02:visible invisible absolute top-0 left-59.75 z-30">
-                                                <div className="col-span-2 row-span-2 bg-fieldCuz border-l border-r border-borderCuz">
+                                              <div className="grid grid-cols-6 grid-rows-2 w-120.25 lgx:w-179.25 h-101.5 bg-fieldCuz group-hover/inner_02:opacity-100 opacity-0 group-hover/inner_02:visible invisible absolute top-0 left-69 lgx:left-59.75 z-30">
+                                                <div className="col-span-3 lgx:col-span-2 row-span-2 bg-fieldCuz border-l border-r border-borderCuz">
                                                   <ul>
                                                     {inner_01.innerHoverMenuList_02.map((inner_02) => (
                                                       <li key={inner_02.id} className="p-4 hover:bg-gray-100">
                                                         <Link href={inner_02.path} 
-                                                          className={`font-semibold text-[13px] lgx:text-sm cursor-pointer ${ isActive(inner_02.path) ? 'text-secondary' : '' }`}
+                                                          className={`font-semibold text-[13px] lgx:text-sm text-black cursor-pointer ${ isActive(inner_02.path) ? 'text-secondary' : '' }`}
                                                         >
                                                           {inner_02.name}
                                                         </Link>
@@ -119,8 +129,8 @@ const Navbar = () => {
                                                     ))}
                                                   </ul>
                                                 </div>
-                                                <div className="col-span-4 row-span-2">
-                                                  <HoverProducts startLimit={2} endLimit={4} />
+                                                <div className="col-span-3 lgx:col-span-4 row-span-2">
+                                                  <ProductCard startLimit={2} endLimit={4} flexGap="gap-3.25" MarginY="my-1.5" widthCuz="w-56" paddingCuz="p-4" imageWidth={138} imageHeight={120} paddingY="py-4" textCuz="text-lg" leadingCuz="leading-7" />
                                                 </div>
                                               </div>
                                             )}
@@ -130,8 +140,8 @@ const Navbar = () => {
                                         ))}
                                       </ul>
                                     </div>
-                                    <div className="col-span-6 row-span-4">
-                                      <HoverProducts startLimit={1} endLimit={4} />
+                                    <div className="col-span-5 lgx:col-span-6 row-span-4">
+                                      <ProductCard startLimit={1} endLimit={4} showCount={2} flexGap="gap-3.25" MarginY="my-1.5" widthCuz="w-56" paddingCuz="p-4" imageWidth={138} imageHeight={120} paddingY="py-4" textCuz="text-lg" leadingCuz="leading-7" />
                                     </div>
                                   </div>
                                 )}
@@ -142,7 +152,7 @@ const Navbar = () => {
                           </ul>
                         </div>
                         <div className="col-span-6 row-span-5">
-                          <HoverProducts startLimit={0} endLimit={4} />
+                          <ProductCard startLimit={0} endLimit={4} showCount={3} flexGap="gap-3.25" MarginY="my-1.5" widthCuz="w-56" paddingCuz="p-4" imageWidth={138} imageHeight={120} paddingY="py-4" textCuz="text-lg" leadingCuz="leading-7" />
                         </div>
 
                         {/* Hover BrandLogo slider part */}
@@ -163,14 +173,14 @@ const Navbar = () => {
             <Flex className="items-center gap-4 lgx:gap-6">
               {/* Search Bar Part */}
               <div className="relative">
-                {! showSearch ? ( 
+                { !showSearch ? ( 
                   <button onClick={handleSearch} aria-label="Open search">
-                    <FiSearch size={22} className="mt-2 cursor-pointer" />
+                    <FiSearch size={22} className="mt-2 text-black cursor-pointer" />
                   </button>
                 ) : (
                   <div className="flex items-center">
                     <button onClick={handleSearch} aria-label="Close search">
-                      <IoCloseSharp size={24} className="absolute top-1/2 -translate-y-1/2 right-0 cursor-pointer" />
+                      <IoCloseSharp size={24} className="absolute top-1/2 -translate-y-1/2 right-0 text-black cursor-pointer" />
                     </button>
                     <MenuSearch />
                   </div>
@@ -181,31 +191,31 @@ const Navbar = () => {
               <ThemeToggle />
 
               {/* Shopping Cart Part */}
-              <div className="mt-1.5 relative" ref={cartRef}>
+              <div className="mt-1.5 relative" ref={cartContainerRef}>
                 <span className="absolute -top-2 -right-3 w-4 h-4 rounded-full bg-secondary flex items-center justify-center text-xs text-white">
                   {cartQnt.cartItems.length}
                 </span>
-                <div
-                  onClick={() => setCart(!cart)} 
-                  role="button"
-                  tabIndex={0}
-                  className="inline-block"
+                <button
+                  onClick={handleCartClick} 
+                  className="inline-block relative z-10"
                 >
-                  <FiShoppingCart className="text-xl cursor-pointer" />
-                  { cart && <MenuCart />}
-                </div>
+                  <FiShoppingCart className="text-xl text-black cursor-pointer" />
+                </button>
+                { cart && <MiniCart /> }
               </div>
 
               {/* Profile Account Part */}
-              <div className="ml-2 flex items-center justify-center w-9 h-9 rounded-full border-3 border-borderCuz" ref={userRef}>
-                <button onClick={() => setUser(!user)} >
-                  <Image src={prvz} alt="User Profile" className="w-8.75 h-8.75 rounded-full p-0.5 cursor-pointer" />
-                  { user && <MenuUser /> }
-                </button>
+              <div className="ml-2 relative" ref={userContainerRef}>
+                <div className="flex items-center justify-center w-9 h-9 rounded-full border-3 border-borderCuz">
+                  <button onClick={handleUserClick}>
+                    <Image src={prvz} alt="User Profile" className="w-8.75 h-8.75 rounded-full p-0.5 cursor-pointer" />
+                  </button>
+                </div>
+                {user && <MenuUser />}
               </div>
             </Flex>
           </div>
-        </Container>
+        </div>
       </nav>
     </div> 
     

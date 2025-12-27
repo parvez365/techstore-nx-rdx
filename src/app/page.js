@@ -5,10 +5,10 @@ import ProductCard from "@/features/products/ProductCard";
 export default function Home() {
   return (
     <>
-      <Banner />
       <Container>
+        <Banner />
         <div className="my-12">
-          <ProductCard />
+          <ProductCard startLimit={0} endLimit={10} />
         </div>
       </Container>
     </>

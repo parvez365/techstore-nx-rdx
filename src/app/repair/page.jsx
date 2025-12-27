@@ -1,8 +1,11 @@
 import React from 'react';
+import Container from '@/components/layer/Container';
 
 const repair = () => {
   return (
-    <div>repair</div>
+    <Container>
+      repair
+    </Container>
   )
 }
 

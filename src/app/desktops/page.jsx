@@ -1,8 +1,9 @@
 import React from 'react';
+import Container from '@/components/layer/Container';
 
 const desktop = () => {
   return (
-    <div>desktop</div>
+    <Container>desktop</Container>
   )
 }
 

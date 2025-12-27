@@ -7,16 +7,16 @@ import { FaPlus, FaMinus, FaBars, FaXmark } from "react-icons/fa6";
 import { FiShoppingCart } from "react-icons/fi";
 import { useSelector } from "react-redux";
 
-import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
 
 import ThemeToggle from "../ThemeToggle";
 import MenuSearch from "../MenuSearch";
-import MenuCart from "../MenuCart";
+import MiniCart from "../MiniCart";
 import MenuUser from "../MenuUser";
 import MenuData from "../MenuData";
 
 import prvz from "@/assets/images/prvz.png";
+import Header from "../../header/Header";
 
 const ResponsiveMenu = () => {
   let navbarMenu = MenuData;
@@ -73,9 +73,11 @@ const ResponsiveMenu = () => {
   };
     
   return (
-    <div className="block lg:hidden">
-      <nav className="sticky top-0 border-t border-b border-borderCuz bg-secondary z-40">
-        <Container className="py-4 relative">
+    <div className="block lg:hidden fixed top-0 w-full z-40">
+      <Header />
+      {/* Navbar Part Start */}
+      <nav className="border-t border-b border-borderCuz bg-secondary">
+        <div className="py-4 max-w-7xl mx-auto px-1 relative">
             
           <div className="flex items-center justify-between md:gap-4">
             <div onClick={() => setMenu(!menu)} className="text-xl cursor-pointer">
@@ -152,7 +154,7 @@ const ResponsiveMenu = () => {
                   className="cursor-pointer inline-block"
                 >
                   <FiShoppingCart className="text-xl cursor-pointer" />
-                  { cart && <MenuCart />}
+                  { cart && <MiniCart />}
                 </div>
               </div>
 
@@ -165,7 +167,7 @@ const ResponsiveMenu = () => {
               </div>
             </Flex>
           </div>
-        </Container>
+        </div>
       </nav>
     </div> 
   )

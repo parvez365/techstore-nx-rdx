@@ -1,8 +1,11 @@
 import React from 'react';
+import Container from '@/components/layer/Container';
 
 const printerScanner = () => {
   return (
-    <div>printer-scanner</div>
+    <Container>
+      printer-scanner
+    </Container>
   )
 }
 

@@ -1,7 +1,7 @@
 "use client";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import React, { useEffect } from "react";
 import { useDispatch } from "react-redux";
 
 import Flex from "@/components/layer/Flex";
@@ -9,10 +9,9 @@ import Flex from "@/components/layer/Flex";
 import { useGetProductsQuery } from "./apiProducts";
 import { addToCart, loadCartFromStorage } from "./CartSlice";
 
-const ProductCard = () => {
-  const { data, error, isLoading } = useGetProductsQuery();
-  const products = data?.products?.slice(0, 10) || [];
+const ProductCard = ({ startLimit, endLimit, showCount = 4, MarginY, widthCuz, flexGap, paddingCuz, imageWidth, imageHeight, paddingY, textCuz, leadingCuz }) => {
   const dispatch = useDispatch();
+  const { data, error, isLoading } = useGetProductsQuery();
 
   useEffect(() =>{
     dispatch(loadCartFromStorage())
@@ -21,6 +20,8 @@ const ProductCard = () => {
   const handleAddToCart = (product) => {
     dispatch(addToCart(product));
   }
+
+  const products = data?.products?.slice(startLimit, endLimit) || [];
 
   return (
     <div>
@@ -45,10 +46,14 @@ const ProductCard = () => {
             </button>
           </div>
         ) : (
-          <Flex className="flex-wrap items-center justify-center gap-6">
-            {products.map((product) => (
+          <Flex className={`flex-wrap items-center justify-center ${flexGap || 'gap-6'}`}>
+            {products.map((product, index) => (
               <div key={product.id}
-                className="w-75 p-6.5 rounded-2xl border border-borderCuz relative bg-white hover:shadow-lg transition-shadow duration-300"
+                className={`${MarginY || 'my-0'} ${widthCuz || 'w-75'} ${paddingCuz || 'p-6.5'} rounded-2xl border border-borderCuz relative bg-white hover:shadow-lg transition-shadow duration-300
+                    ${showCount === 2 && index >= 2 ? 'hidden xl:block' : 
+                      showCount === 3 && index >= 3 ? 'hidden xl:block' :
+                      showCount === 4 ? '' : ''}
+                  `}
               >
                 <div className="mb-2">
                   <Link href="/">
@@ -67,14 +72,14 @@ const ProductCard = () => {
                 </div>
 
                 {/* Product Image */}
-                <div className="py-6 flex justify-center">
+                <div className={`${paddingY || 'py-6'} flex justify-center`}>
                   <Link href={`/product/${product.id}`}>
                     <Image
                       src={product.images[0]}
                       alt={product.title}
                       loading="lazy"
-                      width={220}
-                      height={200}
+                      width={imageWidth || 220}
+                      height={imageHeight || 200}
                       className="object-cover rounded-lg hover:scale-110 transition-all duration-700"
                     />
                   </Link>
@@ -97,7 +102,7 @@ const ProductCard = () => {
 
                 {/* Product Description */}
                 <Link href={`/product/${product.id}`} className="text-center">
-                  <h3 className="font-semibold text-xl leading-8 text-gray-800 truncate">
+                  <h3 className={`font-semibold ${textCuz || 'text-xl'} ${leadingCuz || 'leading-8'} text-gray-800 truncate`}>
                     {product.title}
                   </h3>
                   {/* <h4 className="font-normal text-sm leading-6 text-black line-clamp-1">
@@ -114,7 +119,7 @@ const ProductCard = () => {
                       ? `$${(product.price * 1.2).toFixed(2)}`
                       : product.price}
                   </h4>
-                  <h3 className="font-semibold text-xl text-green-700">
+                  <h3 className={`font-semibold ${textCuz || 'text-xl'} text-green-700`}>
                     $
                     {typeof product.price === "number"
                       ? product.price.toFixed(2)

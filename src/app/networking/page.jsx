@@ -1,8 +1,9 @@
 import React from 'react';
+import Container from '@/components/layer/Container';
 
 const network = () => {
   return (
-    <div>network</div>
+    <Container>network</Container>
   )
 }
 

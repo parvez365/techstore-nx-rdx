@@ -1,8 +1,9 @@
 import React from 'react';
+import Container from '@/components/layer/Container';
 
 const contact = () => {
   return (
-    <div>contact</div>
+    <Container>contact</Container>
   )
 }
 

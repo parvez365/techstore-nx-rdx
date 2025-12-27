@@ -25,14 +25,14 @@ const CartSlice = createSlice({
           quantity: 1,
           totalPrice: newItem.price,
         });
-        toast.info("Added a product to cart!", {
-          position: 'bottom-left'
+        toast.success(`Added to cart !`, {
+          position: 'top-center'
         });
       } else {
         existingItem.quantity++;
         existingItem.totalPrice = existingItem.price * existingItem.quantity;
-        toast.info("Increased product quantity!", {
-          position: 'bottom-left'
+        toast.success(`Quantity increased !`, {
+          position: 'top-center'
         });
       }
       state.totalQuantity++;
@@ -51,14 +51,14 @@ const CartSlice = createSlice({
 
         if (existingItem.quantity === 1) {
           state.cartItems = state.cartItems.filter(item => item.id !== id);
-          toast.info("Product removed from cart!", {
-            position: 'bottom-left'
+          toast.info(`Removed from cart !`, {
+            position: 'top-center'
           });
         } else {
           existingItem.quantity--;
           existingItem.totalPrice = existingItem.price * existingItem.quantity;
-          toast.info("Decreased product quantity!", {
-            position: 'bottom-left'
+          toast.info(`Quantity decreased !`, {
+            position: 'top-center'
           });
         }
 
@@ -77,8 +77,8 @@ const CartSlice = createSlice({
         state.totalAmount -= existingItem.totalPrice;
         state.cartItems.splice(existingItemIndex, 1);
         
-        toast.info("Product removed from cart!", {
-          position: 'bottom-left'
+        toast.error(`Removed from cart !`, {
+          position: 'top-center'
         });
 
         localStorage.setItem("cartItems", JSON.stringify(state.cartItems));
@@ -91,7 +91,7 @@ const CartSlice = createSlice({
       state.totalAmount = 0;
       localStorage.removeItem("cartItems");
       toast.info("Cart cleared!", {
-        position: 'bottom-left'
+        position: 'bottom-center'
       });
     },
     

@@ -2,11 +2,8 @@
 import React from 'react';
 import Link from "next/link";
 import Image from "next/image";
-
 import Slider from "react-slick";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-
-import Container from "@/components/layer/Container";
 
 import BannerImg_01 from "@/assets/images/Banner_01.png";
 import BannerImg_02 from "@/assets/images/Banner_02.jpg";
@@ -73,7 +70,7 @@ const Banner = () => {
   ];
   return (
     <>
-     <Container>
+     <div>
         <Slider {...settings}>
           {sliderImage.map((item) => (
             <div key={item.id}>
@@ -86,7 +83,7 @@ const Banner = () => {
             </div>
           ))}
         </Slider>
-      </Container>
+      </div>
     </>
   )
 }

@@ -1,8 +1,9 @@
 import React from 'react';
+import Container from '@/components/layer/Container';
 
 const pcParts = () => {
   return (
-    <div>pc-parts</div>
+    <Container>pc-parts</Container>
   )
 }
 

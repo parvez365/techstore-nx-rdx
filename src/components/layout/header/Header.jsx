@@ -3,12 +3,10 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import ShopInformation from "./ShopInformation";
-import {FaAngleDown, FaFacebookSquare, FaInstagramSquare} from "react-icons/fa";
+import {FaAngleDown, FaFacebookSquare, FaLinkedin} from "react-icons/fa";
 
-import Logo from "@/assets/logo/mobLogo.png";
-
-import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
+import Logo from "@/assets/logo/mobLogo.png";
 
 const Header = () => {
   const [ shopInfo, setShopInfo ] = useState(false);
@@ -28,7 +26,7 @@ const Header = () => {
 
   return (
     <div className=" bg-darkCuz z-50">
-      <Container className="py-3 relative">
+      <div className="py-3 max-w-7xl mx-auto px-1 relative">
         <div className="block lg:hidden w-12 h-12 md:w-15 md:h-15 border-2 border-borderCuz rounded-full bg-secondary absolute top-4.5 md:top-3 left-4 md:left-7 z-30">
           <Link href="/" className="mt-2 md:mt-4 flex items-center justify-center">
             <Image src={Logo} alt="Navbar Logo" />
@@ -58,20 +56,20 @@ const Header = () => {
             </h4>
             <ul className="flex gap-1.5">
               <li>
-                <a href="/" target="_blank" className="text-xl text-white hover:text-fieldCuz">
+                <a href="https://www.facebook.com/parvezz365" target="_blank" className="text-xl text-white hover:text-fieldCuz">
                   <FaFacebookSquare />
                 </a>
               </li>
               <li>
-                <a href="/" target="_blank" className="text-xl text-white hover:text-fieldCuz">
-                  <FaInstagramSquare />
+                <a href="https://www.linkedin.com/in/parvez365" target="_blank" className="text-xl text-white hover:text-fieldCuz">
+                  <FaLinkedin />
                 </a>
               </li>
             </ul>
            </Flex>
           </div>
         </Flex>
-      </Container>
+      </div>
     </div>
   );
 };

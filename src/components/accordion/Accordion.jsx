@@ -1,11 +1,10 @@
 import React from "react";
-import Container from "../layer/Container";
 import AccordionReusable from "./AccordionReusable";
 
 const Accordion = () => {
   return (
     <>
-      <Container className="my-20">
+      <div className="my-20">
         <div className="w-80 sm:w-150 lg:w-248 mx-auto text-center">
           <h2 className="font-normal text-3xl sm:text-[34px] lg:text-5xl leading-10 lg:leading-18 tracking-[-1%]">Constant collaboration is how we roll. Let's see if we are a good fit.</h2>
         </div>
@@ -16,7 +15,7 @@ const Accordion = () => {
                 <AccordionReusable id="03" title="What info is required to get a quotation ?" text="Mice at bottlenecks My capacity is at capacity, and we need to start promoting on social media or using helicopter views for incentives. Let's add that we must construct it to scale. Do you have any leftovers from the kitchen? You cannot win loop back if you are not in pain."/>
             </div>
         </div>
-      </Container>
+      </div>
     </>
   );
 };

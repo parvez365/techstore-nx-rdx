@@ -6,7 +6,6 @@ import { ToastContainer } from "react-toastify";
 import ReduxProviders from "./zxProviders/ReduxProviders";
 import { ThemeProviders } from "./zxProviders/ThemeProviders";
 
-import Header from "@/components/layout/header/Header";
 import Navbar from "@/components/layout/navbar/Navbar";
 import TopFooter from "@/components/layout/footer/topFooter/TopFooter";
 import Footer from "@/components/layout/footer/Footer";
@@ -28,7 +27,6 @@ export default function RootLayout({ children }) {
       <body className={cn(`${poppins.className} antialiased flex flex-col min-h-screen`)}>
         <ReduxProviders>
           <ThemeProviders>
-            <Header />
             <Navbar />
             <main className="flex-grow">
               {children}

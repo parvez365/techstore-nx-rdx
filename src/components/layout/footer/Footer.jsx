@@ -3,10 +3,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { FaSquareFacebook, FaLinkedin } from "react-icons/fa6";
 
-import Container from '@/components/layer/Container';
-import Flex from '@/components/layer/Flex';
-
 import FooterData from './FooterData';
+import Flex from '@/components/layer/Flex';
 import ResponsiveFooter from './ResponsiveFooter';
 
 import paypal from "@/assets/images/paypal.png";
@@ -19,7 +17,7 @@ const Footer = () => {
   return (
     <>
       <div className="pt-12 bg-darkCuz">
-        <Container>
+        <div className='max-w-7xl mx-auto px-1'>
           <div className="pb-11 lg:flex items-center justify-between">
             <div className='text-center lg:text-start'>
               <h2 className="font-medium text-2xl xs:text-3xl lgx:text-4xl leading-12 text-white">Sign up to our newsletter.</h2>
@@ -87,16 +85,16 @@ const Footer = () => {
           
           {/*responsive footer*/}
           <ResponsiveFooter />
-        </Container>
+        </div>
 
-        <Container className="border-t border-white/20">
-          <div className="py-4.5">
+        <div className="border-t border-white/20">
+          <div className="py-4.5 px-1 max-w-7xl mx-auto">
             <div className="flex items-center justify-between">
               <Flex className="items-center gap-2">
-                <Link href="https://www.facebook.com/" className="text-xl text-white/50">
+                <Link href="https://www.facebook.com/parvezz365" target="_blank" className="text-xl text-white/50">
                   <FaSquareFacebook />
                 </Link>
-                <Link href="https://www.linkedin.com/" className="text-xl text-white/50">
+                <Link href="https://www.linkedin.com/in/parvez365" target="_blank" className="text-xl text-white/50">
                   <FaLinkedin />
                 </Link>
               </Flex>
@@ -115,13 +113,15 @@ const Footer = () => {
                 </Link>
               </div>
               <Flex className="items-center justify-center gap-2">
-                <Link href="/" className="font-medium text-xs text-white/60">
-                  <p>Copyright © 2025 prvz-it.Ltd</p>
-                </Link>
+                <p className="font-medium text-xs text-white/60">Copyright © 2025. Developed by 
+                  <Link href="https://github.com/parvez365/" target="_blank" className="ml-1 text-white font-semibold underline">
+                    Parvez365
+                  </Link>
+                </p>
               </Flex>
             </div>
           </div>
-        </Container>
+        </div>
       </div>
     </>
   )

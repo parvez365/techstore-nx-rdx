@@ -5,8 +5,6 @@ import { FaPlus, FaMinus } from "react-icons/fa6";
 
 import FooterData from "./FooterData";
 
-import Flex from "@/components/layer/Flex";
-
 const ResponsiveFooter = () => {
   let footerMenu = FooterData;
  

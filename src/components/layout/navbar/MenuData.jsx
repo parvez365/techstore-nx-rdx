@@ -25,6 +25,6 @@ export default [
   { id: 3, name: "Networking Devices", path: "/networking" },
   { id: 4, name: "Printers & Scanners", path: "/printer-scanner" },
   { id: 5, name: "PC Parts", path: "/pc-parts" },
-  { id: 6, name: "All Other Products", path: "/all-product" },
+  { id: 6, name: "All Other Products", path: "/all-products" },
   { id: 7, name: "Repairs", path: "/repair" },
 ];
