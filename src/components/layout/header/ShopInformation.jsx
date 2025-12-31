@@ -5,9 +5,9 @@ import location from "@/assets/icons/location.png";
 
 const ShopInformation = () => {
   return (
-    <div className="w-72 py-5 text-start border-1 border-borderCuz bg-fieldCuz absolute left-15 md:left-53 lg:left-30 top-7 lg:top-7.5 z-50">
-      <div className="shape w-3 h-3 rounded-sm border-t-1 border-l-1 border-borderCuz bg-fieldCuz rotate-45 absolute left-46.5 md:left-15.5 -top-1.5"></div>
-      <div className="time px-4 pb-5 flex border-b-2 border-borderCuz">
+    <div className="w-72 py-5 text-start border border-borderCuz bg-fieldCuz absolute left-16 md:left-53 lg:left-30 top-7 lg:top-7.5 z-50">
+      <div className="shape w-3 h-3 rounded-sm border-t border-l border-borderCuz bg-fieldCuz rotate-45 absolute left-45.5 md:left-15.5 -top-1.5"></div>
+      <div className="time px-3 pb-5 flex border-b-2 border-borderCuz">
         <Image src={clock} alt="clock icon" className="w-8.75 h-8.75"/>
         <div className="ml-2">
           <p className="mt-0.5 mb-2.5 font-medium text-sm leading-6 text-black"> We are open : </p>

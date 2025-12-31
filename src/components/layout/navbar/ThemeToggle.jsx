@@ -16,11 +16,11 @@ const ThemeToggle = () => {
   };
 
   if (!mounted) {
-    return <div className="hidden xs:block w-5 h-5 transition"></div>;
+    return <div className="w-5 h-5 transition"></div>;
   }
   
   return (
-    <button className="hidden xs:block" onClick={handleToggle} suppressHydrationWarning>
+    <button className="w-5 h-5 transition" onClick={handleToggle} suppressHydrationWarning>
       { theme === "dark" ? (
         <FaSun size={20} className="text-darkCuz cursor-pointer" />
       ) : ( 

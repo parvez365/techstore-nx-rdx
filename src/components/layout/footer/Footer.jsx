@@ -1,4 +1,5 @@
-import React from 'react';
+"use client";
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { FaSquareFacebook, FaLinkedin } from "react-icons/fa6";
@@ -14,6 +15,18 @@ import express from "@/assets/images/express.png";
 
 const Footer = () => {
   const footerMenu = FooterData;
+  const [email, setEmail] = useState('');
+
+  const handleEmailChange = (e) => {
+    setEmail(e.target.value);
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log('Subscribed email:', email);
+    setEmail('');
+  }
+
   return (
     <>
       <div className="pt-12 bg-darkCuz">
@@ -23,14 +36,19 @@ const Footer = () => {
               <h2 className="font-medium text-2xl xs:text-3xl lgx:text-4xl leading-12 text-white">Sign up to our newsletter.</h2>
               <p className="mt-2 font-light text-sm xs:text-base text-white">Be the first to hear about the latest offers.</p>
             </div>
-            <div className='flex items-center justify-center mt-6'>
+            <form onSubmit={handleSubmit} className='flex items-center justify-center mt-6'>
               <input
                 type="email"
+                id="email"
+                name="email"
+                value={email}
+                onChange={handleEmailChange} 
                 placeholder="Your mail"
+                required
                 className="w-56 xs:w-70 sm:w-84 lgx:w-96 h-12 pl-3 border-2 border-white rounded-sm outline-0 placeholder:font-normal placeholder:text-base placeholder:leading-5 placeholder:text-hoverCuz focus:text-base focus:text-white"
               />
               <button className="ml-2 lgx:ml-6 px-6 lgx:px-8 py-4 rounded-full bg-secondary cursor-pointer font-semibold text-sm text-white">Subscribe</button>
-            </div>
+            </form>
           </div>
           <div className='hidden xl:block'>
             <div className="pb-11">

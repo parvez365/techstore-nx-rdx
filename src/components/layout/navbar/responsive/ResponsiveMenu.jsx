@@ -26,6 +26,7 @@ const ResponsiveMenu = () => {
   const [user, setUser] = useState(false);
 
   const cartQnt = useSelector((state) => state.cart);
+
   const pathname = usePathname();
 
   const isActive = (path) => {
@@ -58,15 +59,27 @@ const ResponsiveMenu = () => {
       if (userRef.current && !userRef.current.contains(e.target)) {
         setUser(false)
       }
-      if (menuRef.current && !menuRef.current.contains(e.target) && !e.target.closest('.menu-toggle')) {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
         setMenu(false);
       }
     }
-    document.addEventListener("click", handleClose);
+    document.addEventListener("mousedown", handleClose);
     return () => {
-      document.removeEventListener("click", handleClose);
+      document.removeEventListener("mousedown", handleClose);
     };
-  },[])
+  },[setCart, setUser, setMenu]);
+
+  const handleCartClick = () => {
+    setCart(!cart)
+  }
+
+  const handleUserClick = () => {
+    setUser(!user)
+  }
+
+  const handleMenuClick = () => {
+    setMenu(!menu)
+  }
 
   const handleMenuToggle = (menuId) => {
     setOpenMenuId(openMenuId === menuId ? null : menuId);
@@ -79,16 +92,20 @@ const ResponsiveMenu = () => {
       <nav className="border-t border-b border-borderCuz bg-secondary">
         <div className="py-4 max-w-7xl mx-auto px-1 relative">
             
-          <div className="flex items-center justify-between md:gap-4">
-            <div onClick={() => setMenu(!menu)} className="text-xl cursor-pointer">
+          <Flex className="items-center justify-between md:gap-4">
+            <button 
+              onClick={handleMenuClick} 
+              className="menu-toggle text-xl text-black cursor-pointer"
+            >
               {menu ? <FaXmark /> : <FaBars />}
-            </div>
-            <Flex className="items-center justify-between ">
-              <ul className={`flex flex-col py-3 border border-borderCuz bg-fieldCuz invisible absolute duration-700 ease-in-out ${menu ? "w-62 visible top-18 left-0" : "w-62 top-18 -left-62"} `}>
+            </button>
+            <Flex className="items-center justify-between w-full">
+              {/* Menu Items Part */}
+              <ul ref={menuRef} className={`flex flex-col py-3 border border-borderCuz bg-fieldCuz invisible absolute duration-700 ease-in-out ${menu ? "w-62 visible top-18 left-0" : "w-62 top-18 -left-62"} `}>
                 {navbarMenu.map((item) => (
                   <li key={item.id}>
                     <button onClick={() => handleMenuToggle(item.id)} className="flex items-center justify-between w-58 overflow-hidden">
-                      <Link href={item.path} 
+                      <Link href={item.path}
                         className={`px-4 py-3 font-semibold text-sm cursor-pointer ${isActive(item.path) ? 'text-secondary' : 'text-black'}`}
                       >
                         {item.name}
@@ -106,7 +123,7 @@ const ResponsiveMenu = () => {
                       >
                         <div className="font-normal text-xs text-black leading-5.5 tracking-[-2%]">
                           {item.hoverMenuList && item.hoverMenuList.length > 0 && (
-                            <ul>
+                            <ul className="scroll-smooth">
                               {item.hoverMenuList.map((subItem) => (
                                 <li key={subItem.id} className="w-full px-6 py-2">
                                   <Link 
@@ -135,38 +152,38 @@ const ResponsiveMenu = () => {
               </ul>
             </Flex>
 
-            {/* Search bar */}
-             <MenuSearch />
+            <Flex className="items-center gap-2.5">
+              {/* Search bar */}
+              <MenuSearch />
 
-            <Flex className="items-center gap-3 md:gap-4">
-              {/* Dark ThemeToggle Part   */}
-              <ThemeToggle />  
+              {/* Dark ThemeToggle Part */}
+              <ThemeToggle />
 
               {/* Shopping Cart Part */}
-              <div ref={cartRef} className="mt-1.5 relative">
+              <div className="mt-1.5 relative" ref={cartRef}>
                 <span className="absolute -top-2 -right-3 w-4 h-4 rounded-full bg-fieldCuz flex items-center justify-center text-secondary text-xs">
                   {cartQnt.cartItems.length}
                 </span>
-                <div 
-                  onClick={() => setCart(!cart)}
-                  role="button"
-                  tabIndex={0}
+                <button 
+                  onClick={handleCartClick}
                   className="cursor-pointer inline-block"
                 >
-                  <FiShoppingCart className="text-xl cursor-pointer" />
-                  { cart && <MiniCart />}
-                </div>
+                  <FiShoppingCart className="text-xl text-black cursor-pointer" />
+                </button>
+                { cart && <MiniCart />}
               </div>
 
               {/* Profile Account Part */}
-              <div ref={userRef} className="ml-2 flex items-center justify-center w-9 h-9 rounded-full border-3 border-borderCuz">
-                <button onClick={() => setUser(!user)} >
-                  <Image src={prvz} alt="User Profile" className="w-8.75 h-8.75 rounded-full p-0.5 cursor-pointer" />
-                  { user && <MenuUser /> }
-                </button>
+              <div className="ml-2 relative" ref={userRef}>
+                <div className="flex items-center justify-center w-9 h-9 rounded-full border-3 border-borderCuz">
+                  <button onClick={handleUserClick}>
+                    <Image src={prvz} alt="User Profile" className="w-8.75 h-8.75 rounded-full p-0.5 cursor-pointer" />
+                  </button>
+                </div>
+                { user && <MenuUser />}
               </div>
             </Flex>
-          </div>
+          </Flex>
         </div>
       </nav>
     </div> 

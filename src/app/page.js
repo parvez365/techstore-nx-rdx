@@ -8,7 +8,7 @@ export default function Home() {
       <Container>
         <Banner />
         <div className="my-12">
-          <ProductCard startLimit={0} endLimit={10} />
+          <ProductCard startLimit={0} endLimit={8} />
         </div>
       </Container>
     </>

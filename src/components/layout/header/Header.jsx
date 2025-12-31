@@ -27,7 +27,7 @@ const Header = () => {
   return (
     <div className=" bg-darkCuz z-50">
       <div className="py-3 max-w-7xl mx-auto px-1 relative">
-        <div className="block lg:hidden w-12 h-12 md:w-15 md:h-15 border-2 border-borderCuz rounded-full bg-secondary absolute top-4.5 md:top-3 left-4 md:left-7 z-30">
+        <div className="block lg:hidden w-12 h-12 md:w-15 md:h-15 border-2 border-borderCuz rounded-full bg-secondary absolute top-4.5 md:top-3 left-5 md:left-7 z-30">
           <Link href="/" className="mt-2 md:mt-4 flex items-center justify-center">
             <Image src={Logo} alt="Navbar Logo" />
           </Link>

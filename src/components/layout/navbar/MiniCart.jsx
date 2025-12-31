@@ -61,14 +61,17 @@ const MiniCart = () => {
                           className="object-cover rounded-2xl hover:scale-110 transition-all duration-700"
                         />
                       </div>
-                      <Link href="/checkout" className="w-40">
-                        <h4 className="font-normal text-sm leading-5 text-black">
+                      <div className="w-40">
+                        <Link 
+                          href={`/product/${item.id}`}
+                          className="font-normal text-sm leading-5 text-black"
+                        >
                           {item.title}
-                        </h4>
+                        </Link>
                         <p className="mt-1.5 font-normal text-sm text-secondary">
                           ${ (item.price).toFixed(2) }
                         </p>
-                      </Link>
+                      </div>
                     </Flex>
                     <div className="absolute top-3 right-4 flex flex-col items-end gap-5">
                       {/* Remove item button */}

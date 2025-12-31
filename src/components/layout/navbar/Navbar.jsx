@@ -5,7 +5,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { FiSearch, FiShoppingCart } from "react-icons/fi";
 import { usePathname } from "next/navigation";
 import { IoCloseSharp } from "react-icons/io5";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import Flex from "@/components/layer/Flex";
 
@@ -19,6 +19,8 @@ import MiniCart from "./MiniCart";
 import MenuUser from "./MenuUser";
 import MenuData from "./MenuData";
 
+import { closeMiniCart, toggleMiniCart } from "@/features/miniCartSlice";
+
 import Logo from "@/assets/logo/Logo.png";
 import prvz from "@/assets/images/prvz.png";
 
@@ -26,11 +28,13 @@ const Navbar = () => {
   let navbarMenu = MenuData;
 
   let [showSearch, setShowSearch] = useState(false);
-  let [cart, setCart] = useState(false);
   let [user, setUser] = useState(false);
 
-  const cartQnt = useSelector((state) => state.cart);
+  const dispatch = useDispatch();
   const pathname = usePathname();
+
+  const cartQnt = useSelector((state) => state.cart);
+  const isMiniCartOpen = useSelector((state) => state.miniCart.isMiniCartOpen);
 
   const isActive = (path) => {
     return pathname === path || (path !== "/" && pathname.startsWith(path))
@@ -46,21 +50,21 @@ const Navbar = () => {
   useEffect(()=>{
     const handleClose = function (e) {
       if (cartContainerRef.current && !cartContainerRef.current.contains(e.target)) {
-        setCart(false)
+        dispatch(closeMiniCart());
       }
       if (userContainerRef.current && !userContainerRef.current.contains(e.target)) {
         setUser(false)
       }
     }
-    document.addEventListener("click", handleClose);
+    document.addEventListener("mousedown", handleClose);
     return () => {
-      document.removeEventListener("click", handleClose);
+      document.removeEventListener("mousedown", handleClose);
     };
-  },[setCart,setUser]);
+  },[dispatch]);
 
   const handleCartClick = () => {
-    setCart(!cart)
-  }
+    dispatch(toggleMiniCart());
+  };
 
   const handleUserClick = () => {
     setUser(!user)
@@ -175,12 +179,12 @@ const Navbar = () => {
               <div className="relative">
                 { !showSearch ? ( 
                   <button onClick={handleSearch} aria-label="Open search">
-                    <FiSearch size={22} className="mt-2 text-black cursor-pointer" />
+                    <FiSearch size={22} className="absolute top-0.5 right-0 text-black cursor-pointer" />
                   </button>
                 ) : (
                   <div className="flex items-center">
                     <button onClick={handleSearch} aria-label="Close search">
-                      <IoCloseSharp size={24} className="absolute top-1/2 -translate-y-1/2 right-0 text-black cursor-pointer" />
+                      <IoCloseSharp size={24} className="absolute top-2 right-0 text-black cursor-pointer" />
                     </button>
                     <MenuSearch />
                   </div>
@@ -201,7 +205,7 @@ const Navbar = () => {
                 >
                   <FiShoppingCart className="text-xl text-black cursor-pointer" />
                 </button>
-                { cart && <MiniCart /> }
+                { isMiniCartOpen && <MiniCart /> }
               </div>
 
               {/* Profile Account Part */}
