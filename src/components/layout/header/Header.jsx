@@ -27,14 +27,14 @@ const Header = () => {
   return (
     <div className=" bg-darkCuz z-50">
       <div className="py-3 max-w-7xl mx-auto px-1 relative">
-        <div className="block lg:hidden w-12 h-12 md:w-15 md:h-15 border-2 border-borderCuz rounded-full bg-secondary absolute top-4.5 md:top-3 left-5 md:left-7 z-30">
+        <div className="block lg:hidden w-12 h-12 md:w-15 md:h-15 border-2 border-borderCuz rounded-full bg-secondary absolute top-4.5 md:top-3 left-4 xsl:left-5 md:left-7 z-30">
           <Link href="/" className="mt-2 md:mt-4 flex items-center justify-center">
             <Image src={Logo} alt="Navbar Logo" />
           </Link>
         </div>
         <Flex className="items-center justify-between">
           <div className="relative">
-            <h4 className="ml-16 md:ml-23 lg:ml-0 flex items-center gap-1.5 font-semibold text-xs text-hoverCuz">
+            <h4 className="ml-15 xsl:ml-16 md:ml-23 lg:ml-0 flex items-center gap-1.5 font-semibold text-[10.5px] xsl:text-xs text-hoverCuz">
               Mon-Thu : <span className="text-white">9:00 AM - 5:30 PM</span>
               <button onClick={()=>(setShopInfo(!shopInfo))} ref={shopInfoRef}>
                 <FaAngleDown className="text-sm text-white cursor-pointer" />
@@ -44,8 +44,8 @@ const Header = () => {
           </div>
           <div className="flex items-center justify-center gap-1.5">
             <p className="hidden lg:block font-semibold text-xs text-[#ACACAC]">Visit our showroom in South Keranigonj, Dhaka-1310</p>
-            <Link href="/contact" className="relative font-semibold text-xs text-white hover:text-fieldCuz">
-              <span className="absolute w-16.75 h-0.5 -bottom-1 rounded-sm bg-white"></span>
+            <Link href="/contact" className="relative font-semibold text-[10.5px] xsl:text-xs text-white hover:text-fieldCuz">
+              <span className="absolute w-15 xsl:w-16.75 h-0.5 -bottom-0.5 xsl:-bottom-1 rounded-sm bg-white"></span>
                 Contact Us
             </Link>
           </div>

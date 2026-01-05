@@ -20,11 +20,11 @@ const ThemeToggle = () => {
   }
   
   return (
-    <button className="w-5 h-5 transition" onClick={handleToggle} suppressHydrationWarning>
+    <button className="hidden xsl:block w-5 h-5 transition" onClick={handleToggle} suppressHydrationWarning>
       { theme === "dark" ? (
-        <FaSun size={20} className="text-darkCuz cursor-pointer" />
+        <FaSun size={20} className="text-fieldCuz lg:text-darkCuz cursor-pointer" />
       ) : ( 
-        <FaMoon size={18} className="text-darkCuz cursor-pointer" />
+        <FaMoon size={18} className="text-fieldCuz lg:text-darkCuz cursor-pointer" />
         )
       }
     </button>

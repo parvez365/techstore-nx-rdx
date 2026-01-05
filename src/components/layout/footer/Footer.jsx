@@ -45,7 +45,7 @@ const Footer = () => {
                 onChange={handleEmailChange} 
                 placeholder="Your mail"
                 required
-                className="w-56 xs:w-70 sm:w-84 lgx:w-96 h-12 pl-3 border-2 border-white rounded-sm outline-0 placeholder:font-normal placeholder:text-base placeholder:leading-5 placeholder:text-hoverCuz focus:text-base focus:text-white"
+                className="w-47 xsl:w-56 xs:w-64 sm:w-84 lgx:w-96 h-12 pl-3 border-2 border-white rounded-sm outline-0 placeholder:font-normal placeholder:text-base placeholder:leading-5 placeholder:text-hoverCuz focus:text-base focus:text-white"
               />
               <button className="ml-2 lgx:ml-6 px-6 lgx:px-8 py-4 rounded-full bg-secondary cursor-pointer font-semibold text-sm text-white">Subscribe</button>
             </form>
@@ -75,7 +75,7 @@ const Footer = () => {
                   <h4 className="font-medium text-xl text-white/50">Address</h4>
                   <div className="mt-8 ">
                     <h4 className="my-2 font-semibold text-[15px] text-white">
-                      Address: <span className="ml-1 font-medium"> South Keranigonj, Dhaka-1310</span>
+                      Address: <span className="ml-1 font-medium"> South keranigonj, Dhaka-1310</span>
                     </h4>
                     <h4 className="my-2 font-semibold text-[15px] text-white">
                       E-mail: <span className="ml-1 font-medium text-secondary"><Link href="mailto:parvez.devp@gmail.com"> parvez.devp@gmail.com</Link></span>
@@ -131,7 +131,7 @@ const Footer = () => {
                 </Link>
               </div>
               <Flex className="items-center justify-center gap-2">
-                <p className="font-medium text-xs text-white/60">Copyright © 2025. Developed by 
+                <p className="font-medium text-xs text-white/60">Copyright © 2026. Developed by 
                   <Link href="https://github.com/parvez365/" target="_blank" className="ml-1 text-white font-semibold underline">
                     Parvez365
                   </Link>

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const MenuUser = () => {
   return (
-    <div className="w-52 py-4 border border-borderCuz bg-fieldCuz absolute top-17.5 lg:top-17 right-0 -translate-y-4 z-50">
+    <div className="w-52 py-4 border border-borderCuz bg-fieldCuz absolute top-17 right-0 -translate-y-4 z-50">
       <div className="shape w-3 h-3 rounded-sm border-t border-l border-borderCuz rotate-45 bg-fieldCuz absolute right-3 -top-1.5"></div>
       <div className="profile px-6">
         <div className="text-start">

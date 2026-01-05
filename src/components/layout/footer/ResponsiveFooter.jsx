@@ -69,24 +69,24 @@ const ResponsiveFooter = () => {
           <h4 className="hidden lgx:block font-medium text-xl text-white/50">Address</h4>
           <div className="mt-0 lgx:mt-8 ">
             <h4 className="my-2 font-semibold text-[15px] text-white">
-              Address: <span className="ml-1 font-medium"> South Keranigonj, Dhaka-1310</span>
+              Address: <span className="ml-1 font-medium text-sm"> South Keranigonj, Dhaka-1310</span>
             </h4>
             <h4 className="my-2 font-semibold text-[15px] text-white">
-              E-mail: <span className="ml-1 font-medium text-secondary"><Link href="mailto:parvez.devp@gmail.com"> parvez.devp@gmail.com</Link></span>
+              E-mail: <span className="ml-1 font-medium text-sm text-secondary"><Link href="mailto:parvez.devp@gmail.com"> parvez.devp@gmail.com</Link></span>
             </h4>
             <h4 className="my-2 font-semibold text-[15px] text-white">
-              Phone: <span className="ml-1 font-medium text-secondary"><Link href="tel:+8809696365626"> +8809696365626</Link></span>
+              Phone: <span className="ml-1 font-medium text-sm text-secondary"><Link href="tel:+8809696365626"> +8809696365626</Link></span>
             </h4>
             <div>
-              <p className="font-semibold text-base text-white"><u>We are open:</u></p>
+              <p className="font-semibold text-[15px] text-white"><u>We are open:</u></p>
               <h3 className="my-2 font-medium text-[15px] text-white/50">
-                Monday-Thursday: <span className="ml-1 text-white">9:00 AM - 5:30 PM</span>
+                Monday-Thursday: <span className="ml-1 text-sm text-white">9:00 AM - 5:30 PM</span>
               </h3>
               <h3 className="my-2 font-medium text-[15px] text-white/50">
-                Friday: <span className="ml-1 text-white">9:00 AM - 6:00 PM</span>
+                Friday: <span className="ml-1 text-sm text-white">9:00 AM - 6:00 PM</span>
               </h3>
               <h3 className="my-2 font-medium text-[15px] text-white/50">
-                Saturday: <span className="ml-1 text-white">11:00 AM - 5:00 PM</span>
+                Saturday: <span className="ml-1 text-sm text-white">11:00 AM - 5:00 PM</span>
               </h3>
             </div>
           </div>

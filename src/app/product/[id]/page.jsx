@@ -106,9 +106,8 @@ const ProductDetail = () => {
                       ${typeof product.price === 'number' ? product.price.toFixed(2) : product.price}
                     </h3>
                     <h4 className="ml-3 md:ml-4 font-medium text-lg text-green-600 line-through">
-                      {product.originalPrice 
-                        ? product.originalPrice : typeof product.price === 'number'
-                        ? `$${(product.price * 1.2).toFixed(2)}`: product.price
+                      {product.originalPrice ? product.originalPrice : typeof product.price === 'number'
+                                             ? `$${(product.price * 1.2).toFixed(2)}`: product.price
                       }
                     </h4>
                   </Flex>
@@ -182,31 +181,31 @@ const ProductDetail = () => {
                     </button>
                   </div>
                 </div> */}
-                <div className="flex items-center gap-6 pt-6">
+                <div className="flex items-center gap-3 sm:gap-6 pt-4 sm:pt-6">
                   <button className="w-15 transition-all duration-500 p-4 rounded-full bg-indigo-50 hover:bg-indigo-100 hover:shadow-sm hover:shadow-indigo-300">
                     <FiHeart size={26} className="text-indigo-500" />
                   </button>
                   {/* Quantity column - Need to add quantity controls */}
                   <div className="w-48 flex sm:items-center sm:justify-start">
                     <button onClick={() => handleDecrement(product.id)} 
-                      className="w-15 h-14.75 rounded-l-full border border-gray-600 flex items-center justify-center hover:bg-gray-400"
+                      className="w-8 xsl:w-10 xs:w-12 sm:w-15 h-14.75 rounded-l-full border border-gray-600 flex items-center justify-center hover:bg-gray-400"
                       disabled={productQuantity <= 0}
                     >
                       <FaMinus size={22} className="text-gray-900" />
                     </button>
-                    <div className="w-full sm:max-w-18 h-14.75 border-y border-gray-600 flex items-center justify-center">
+                    <div className="w-8 xsl:w-10 xs:w-14 sm:w-15 lgx:!w-24 h-14.75 border-y border-gray-600 flex items-center justify-center">
                       <h2 className="font-semibold text-lg text-gray-900">
                         {productQuantity || 0}
                       </h2>
                     </div>
-                    <button onClick={() => handleIncrement(product)} 
-                      className="w-15 h-14.75 rounded-r-full border border-gray-600 flex items-center justify-center hover:bg-gray-400"
+                    <button onClick={() => handleIncrement(product)}
+                      className="w-8 xsl:w-10 xs:w-12 sm:w-15 h-14.75 rounded-r-full border border-gray-600 flex items-center justify-center hover:bg-gray-400"
                     >
                       <FaPlus size={22} className="text-gray-900" />
                     </button>
                   </div>
                     
-                  <div className="w-48 h-15 rounded-full flex items-center justify-center gap-2">
+                  <div className="w-52 xs:w-48 h-15 rounded-full flex items-center justify-center gap-2">
                     {productInCart ? (
                       <button
                         onClick={handleViewCart}

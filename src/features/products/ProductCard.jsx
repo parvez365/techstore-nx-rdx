@@ -10,7 +10,7 @@ import { useGetProductsQuery } from "./apiProducts";
 import { addToCart, loadCartFromStorage } from "./CartSlice";
 import { openMiniCart } from "../miniCartSlice";
 
-const ProductCard = ({ startLimit, endLimit, showCount = 4, MarginY, widthCuz, flexGap, paddingCuz, imageWidth, imageHeight, paddingY, textCuz, leadingCuz }) => {
+const ProductCard = ({ startLimit, endLimit, showCount = 4, MarginY, widthCuz, flexGap, paddingCuz, imageWidth, imageHeight, paddingY, textCuz, leadingCuz, pagingHidden }) => {
   const dispatch = useDispatch();
   const [cartStatus, setCartStatus] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
@@ -75,7 +75,6 @@ const ProductCard = ({ startLimit, endLimit, showCount = 4, MarginY, widthCuz, f
     if (endPage - startPage + 1 < maxVisiblePages) {
       startPage = Math.max(1, endPage - maxVisiblePages + 1);
     }
-
     return Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i);
   };
 
@@ -202,7 +201,7 @@ const ProductCard = ({ startLimit, endLimit, showCount = 4, MarginY, widthCuz, f
 
             {/* SIMPLE PAGINATION - FIXED */}
             {totalPages > 1 && (
-              <Flex className="items-center justify-center mt-12 gap-2">
+              <div className={`${pagingHidden || "flex"} items-center justify-center mt-12 gap-2`}>
                 {/* Previous Button */}
                 {currentPage > 1 && (
                   <button 
@@ -233,7 +232,7 @@ const ProductCard = ({ startLimit, endLimit, showCount = 4, MarginY, widthCuz, f
                     Next 
                   </button>
                 )}
-              </Flex>
+              </div>
             )}
           </>
         )

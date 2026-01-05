@@ -42,15 +42,15 @@ const CartSlice = createSlice({
     },
     
     removeFromCart(state, action) {
-      const id = action.payload;
-      const existingItem = state.cartItems.find((item) => item.id === id);
+      const itemId = action.payload;
+      const existingItem = state.cartItems.find((item) => item.id === itemId);
 
       if (existingItem) {
         state.totalQuantity--;
         state.totalAmount -= existingItem.price;
 
         if (existingItem.quantity === 1) {
-          state.cartItems = state.cartItems.filter(item => item.id !== id);
+          state.cartItems = state.cartItems.filter(item => item.id !== itemId);
           toast.info(`Removed from cart !`, {
             position: 'top-center'
           });
@@ -67,8 +67,8 @@ const CartSlice = createSlice({
     },
 
     removeItemCompletely(state, action) {
-      const id = action.payload;
-      const existingItemIndex = state.cartItems.findIndex((item) => item.id === id);
+      const itemId = action.payload;
+      const existingItemIndex = state.cartItems.findIndex((item) => item.id === itemId);
 
       if (existingItemIndex !== -1) {
         const existingItem = state.cartItems[existingItemIndex];
