@@ -4,8 +4,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { FaSquareFacebook, FaLinkedin } from "react-icons/fa6";
 
-import FooterData from './FooterData';
 import Flex from '@/components/layer/Flex';
+import FooterData from './FooterData';
+import TopFooter from './topFooter/TopFooter';
 import ResponsiveFooter from './ResponsiveFooter';
 
 import paypal from "@/assets/images/paypal.png";
@@ -29,6 +30,7 @@ const Footer = () => {
 
   return (
     <>
+      <TopFooter />
       <div className="pt-12 bg-darkCuz">
         <div className='max-w-7xl mx-auto px-1'>
           <div className="pb-11 lg:flex items-center justify-between">

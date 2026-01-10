@@ -13,7 +13,7 @@ import Flex from "@/components/layer/Flex";
 
 import { useGetProductsQuery } from "@/features/products/apiProducts";
 import { addToCart, removeFromCart } from "@/features/products/CartSlice";
-import { openMiniCart } from "@/features/miniCartSlice";
+import { openMiniCart } from "@/features/miniCart/miniCartSlice";
 
 const ProductDetail = () => {
   const {id} = useParams();
@@ -159,6 +159,8 @@ const ProductDetail = () => {
                     </span>
                   </li>
                 </ul>
+                
+                
                 {/* <p className="text-gray-900 text-lg leading-8 font-medium mb-4">
                   Size
                 </p>
@@ -181,7 +183,8 @@ const ProductDetail = () => {
                     </button>
                   </div>
                 </div> */}
-                <div className="flex items-center gap-3 sm:gap-6 pt-4 sm:pt-6">
+                
+                <div className="flex items-center gap-3 sm:gap-6 my-4 sm:my-6">
                   <button className="w-15 transition-all duration-500 p-4 rounded-full bg-indigo-50 hover:bg-indigo-100 hover:shadow-sm hover:shadow-indigo-300">
                     <FiHeart size={26} className="text-indigo-500" />
                   </button>
@@ -225,6 +228,7 @@ const ProductDetail = () => {
                     )}
                   </div>
                 </div>
+                
                 {/* <div className="flex items-center gap-3">
                   <button className="group transition-all duration-500 p-4 rounded-full bg-indigo-600 hover:bg-indigo-100 hover:shadow-sm hover:shadow-indigo-300">
                     <FiHeart size={26} className="text-indigo-500" />

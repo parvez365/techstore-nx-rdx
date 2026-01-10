@@ -3,11 +3,10 @@ import "react-toastify/dist/ReactToastify.css";
 import { cn } from "@/lib/utils";
 import { Poppins } from "next/font/google";
 import { ToastContainer } from "react-toastify";
-import ReduxProviders from "./zxProviders/ReduxProviders";
-import { ThemeProviders } from "./zxProviders/ThemeProviders";
+import ReduxProviders from "./providers/ReduxProviders";
+import { ThemeProviders } from "./providers/ThemeProviders";
 
 import Navbar from "@/components/layout/navbar/Navbar";
-import TopFooter from "@/components/layout/footer/topFooter/TopFooter";
 import Footer from "@/components/layout/footer/Footer";
 
 const poppins = Poppins({
@@ -16,7 +15,7 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: "tech_store",
+  title: "tech-store",
   description: "Tech store E-commerce app",
   icons: {icon: "/logo.svg" },
 };
@@ -31,7 +30,6 @@ export default function RootLayout({ children }) {
             <main className="flex-grow">
               {children}
             </main>
-            <TopFooter />
             <Footer />
             <ToastContainer />
           </ThemeProviders>

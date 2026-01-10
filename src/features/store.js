@@ -5,7 +5,8 @@ const store = configureStore({
   reducer: {
     [ApiProducts.reducerPath]: ApiProducts.reducer,
     cart: require("./products/CartSlice").default,
-    miniCart: require("./miniCartSlice").default,
+    miniCart: require("./miniCart/miniCartSlice").default,
+    search: require("./search/searchSlice").default,
   },
 
   middleware: (getDefaultMiddleware) =>

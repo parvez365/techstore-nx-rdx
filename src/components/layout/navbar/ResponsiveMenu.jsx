@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { FaPlus, FaMinus, FaBars, FaXmark } from "react-icons/fa6";
 
 import Flex from "@/components/layer/Flex";
-import MenuData from "../MenuData";
+import MenuData from "./MenuData";
 
 const ResponsiveMenu = () => {
   let navbarMenu = MenuData;

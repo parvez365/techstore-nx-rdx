@@ -6,11 +6,11 @@ const miniCartSlice = createSlice({
     isMiniCartOpen: false
   },
   reducers: {
-    toggleMiniCart: (state) => {
-      state.isMiniCartOpen = !state.isMiniCartOpen;
-    },
     openMiniCart: (state) => {
       state.isMiniCartOpen = true;
+    },
+    toggleMiniCart: (state) => {
+      state.isMiniCartOpen = !state.isMiniCartOpen;
     },
     closeMiniCart: (state) => {
       state.isMiniCartOpen = false;
@@ -18,5 +18,5 @@ const miniCartSlice = createSlice({
   }
 });
 
-export const { toggleMiniCart, openMiniCart, closeMiniCart } = miniCartSlice.actions;
+export const { openMiniCart, toggleMiniCart, closeMiniCart } = miniCartSlice.actions;
 export default miniCartSlice.reducer;

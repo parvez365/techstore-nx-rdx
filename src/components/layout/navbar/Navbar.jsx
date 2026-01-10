@@ -1,26 +1,24 @@
 "use client";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import React, { useState, useRef, useEffect } from "react";
 import { FiSearch, FiShoppingCart } from "react-icons/fi";
-import { usePathname } from "next/navigation";
 import { IoCloseSharp } from "react-icons/io5";
+import { usePathname } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
-
-import Flex from "@/components/layer/Flex";
+import { closeMiniCart, toggleMiniCart } from "@/features/miniCart/miniCartSlice";
 
 import Header from "../header/Header";
-import ResponsiveMenu from "./responsive/ResponsiveMenu";
+import ResponsiveMenu from "./ResponsiveMenu";
 import ProductCard from "@/features/products/ProductCard";
 import HoverSlider from "./HoverMenu/HoverSlider";
 import ThemeToggle from "./ThemeToggle";
-import MenuSearch from "./MenuSearch";
-import MiniCart from "./MiniCart";
+import MenuSearch from "@/features/search/MenuSearch";
+import MiniCart from "@/features/miniCart/MiniCart";
 import MenuUser from "./MenuUser";
 import MenuData from "./MenuData";
 
-import { closeMiniCart, toggleMiniCart } from "@/features/miniCartSlice";
-
+import Flex from "@/components/layer/Flex";
 import Logo from "@/assets/logo/Logo.png";
 import prvz from "@/assets/images/prvz.png";
 
@@ -141,7 +139,7 @@ const Navbar = () => {
                                                     </ul>
                                                   </div>
                                                   <div className="col-span-3 lgx:col-span-4 row-span-2">
-                                                    <ProductCard startLimit={2} endLimit={4} flexGap="gap-3.25" MarginY="my-1.5" widthCuz="w-56" paddingCuz="p-4" imageWidth={138} imageHeight={120} paddingY="py-4" textCuz="text-lg" leadingCuz="leading-7" pagingHidden="hidden" />
+                                                    <ProductCard startLimit={2} endLimit={4} showCount={1} flexGap="gap-3.25" MarginY="my-1.5" widthCuz="w-56" paddingCuz="p-4" imageWidth={138} imageHeight={120} paddingY="py-4" textCuz="text-lg" leadingCuz="leading-7" sortHidden="hidden" pagingHidden="hidden" />
                                                   </div>
                                                 </div>
                                               )}
@@ -152,7 +150,7 @@ const Navbar = () => {
                                         </ul>
                                       </div>
                                       <div className="col-span-5 lgx:col-span-6 row-span-4">
-                                        <ProductCard startLimit={1} endLimit={4} showCount={2} flexGap="gap-3.25" MarginY="my-1.5" widthCuz="w-56" paddingCuz="p-4" imageWidth={138} imageHeight={120} paddingY="py-4" textCuz="text-lg" leadingCuz="leading-7" pagingHidden="hidden" />
+                                        <ProductCard startLimit={1} endLimit={4} showCount={2} flexGap="gap-3.25" MarginY="my-1.5" widthCuz="w-56" paddingCuz="p-4" imageWidth={138} imageHeight={120} paddingY="py-4" textCuz="text-lg" leadingCuz="leading-7" sortHidden="hidden" pagingHidden="hidden" />
                                       </div>
                                     </div>
                                   )}
@@ -163,7 +161,7 @@ const Navbar = () => {
                             </ul>
                           </div>
                           <div className="col-span-6 row-span-5">
-                            <ProductCard startLimit={0} endLimit={4} showCount={3} flexGap="gap-3.25" MarginY="my-1.5" widthCuz="w-56" paddingCuz="p-4" imageWidth={138} imageHeight={120} paddingY="py-4" textCuz="text-lg" leadingCuz="leading-7" pagingHidden="hidden" />
+                            <ProductCard startLimit={0} endLimit={4} showCount={3} flexGap="gap-3.25" MarginY="my-1.5" widthCuz="w-56" paddingCuz="p-4" imageWidth={138} imageHeight={120} paddingY="py-4" textCuz="text-lg" leadingCuz="leading-7" sortHidden="hidden" pagingHidden="hidden" />
                           </div>
 
                           {/* Hover BrandLogo slider part */}
