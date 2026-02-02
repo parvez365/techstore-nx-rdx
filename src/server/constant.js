@@ -1,3 +1,3 @@
-const API_KEY = process.env.API_URL || "https://dummyjson.com";
+const ApiKey = process.env.baseUrl || "https://dummyjson.com";
 
-export default API_KEY;
+export default ApiKey;

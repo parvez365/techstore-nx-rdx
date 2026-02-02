@@ -133,7 +133,7 @@ const Footer = () => {
                 </Link>
               </div>
               <Flex className="items-center justify-center gap-2">
-                <p className="font-medium text-xs text-white/60">Copyright © 2026. Developed by 
+                <p className="font-medium text-xs text-white/60">Developed by 
                   <Link href="https://github.com/parvez365/" target="_blank" className="ml-1 text-white font-semibold underline">
                     Parvez365
                   </Link>

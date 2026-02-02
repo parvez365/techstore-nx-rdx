@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaPlus, FaMinus, FaBars, FaXmark } from "react-icons/fa6";
 
-import Flex from "@/components/layer/Flex";
 import MenuData from "./MenuData";
+import Flex from "@/components/layer/Flex";
 
 const ResponsiveMenu = () => {
   let navbarMenu = MenuData;

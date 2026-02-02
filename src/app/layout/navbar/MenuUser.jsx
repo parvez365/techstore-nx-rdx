@@ -22,12 +22,12 @@ const MenuUser = () => {
               Compare (0)
             </h3>
           </Link>
-          <Link href="/">
+          <Link href="/register">
             <h3 className="my-1.5 font-semibold text-sm leading-7 text-black">
               Create an Account
             </h3>
           </Link>
-          <Link href="/">
+          <Link href="/login">
             <h3 className="my-1.5 font-semibold text-sm leading-7 text-black">
               Sign In
             </h3>

@@ -1,10 +1,10 @@
 import React from 'react';
 import Container from '@/components/layer/Container';
 
-const laptop = () => {
+const register = () => {
   return (
-    <Container>laptops</Container>
+    <Container>register page!</Container>
   )
 }
 
-export default laptop;
+export default register;

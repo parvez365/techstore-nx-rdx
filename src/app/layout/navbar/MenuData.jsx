@@ -1,5 +1,5 @@
 export default [
-  { id: 1, name: "Laptops", path: "/laptops",
+  { id: 10, name: "Laptops", path: "/laptops",
     hoverMenuList: [
       { id: 101, name: "Everyday Use Notebooks", path: "/notebooks",
         innerHoverMenuList_01: [
@@ -21,10 +21,10 @@ export default [
       {id: 107, name: "Infinity Gaming Notebooks", path: "/infinity-notebooks"}
     ],
   },
-  { id: 2, name: "Desktop PCs", path: "/desktops" },
-  { id: 3, name: "Networking Devices", path: "/networking" },
-  { id: 4, name: "Printers & Scanners", path: "/printer-scanner" },
-  { id: 5, name: "PC Parts", path: "/pc-parts" },
-  { id: 6, name: "All Other Products", path: "/all-products" },
-  { id: 7, name: "Repairs", path: "/repair" },
+  { id: 11, name: "Desktop PCs", path: "/desktops" },
+  { id: 12, name: "Networking Devices", path: "/networking" },
+  { id: 13, name: "Printers & Scanners", path: "/printer-scanner" },
+  { id: 14, name: "PC Parts", path: "/pc-parts" },
+  { id: 15, name: "All Other Products", path: "/all-products" },
+  { id: 16, name: "Repairs", path: "/repair" },
 ];

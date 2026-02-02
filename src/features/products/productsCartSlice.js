@@ -7,8 +7,8 @@ const initialState = {
   totalAmount: 0,
 }
 
-const CartSlice = createSlice({
-  name: 'cart',
+const productsCartSlice = createSlice({
+  name: 'productsCart',
   initialState,
   reducers: {
     addToCart(state, action) {
@@ -84,16 +84,6 @@ const CartSlice = createSlice({
         localStorage.setItem("cartItems", JSON.stringify(state.cartItems));
       }
     },
-
-    clearCart(state) {
-      state.cartItems = [];
-      state.totalQuantity = 0;
-      state.totalAmount = 0;
-      localStorage.removeItem("cartItems");
-      toast.info("Cart cleared!", {
-        position: 'bottom-center'
-      });
-    },
     
     loadCartFromStorage(state) {
       if (typeof window !== 'undefined') {
@@ -108,6 +98,6 @@ const CartSlice = createSlice({
     }
   },
 })
-export const { addToCart, removeFromCart, removeItemCompletely, clearCart, loadCartFromStorage} = CartSlice.actions;
+export const { addToCart, removeFromCart, removeItemCompletely, loadCartFromStorage} = productsCartSlice.actions;
 
-export default CartSlice.reducer;
+export default productsCartSlice.reducer;

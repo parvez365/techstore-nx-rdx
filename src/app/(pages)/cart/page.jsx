@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import Container from '@/components/layer/Container';
 import Flex from '@/components/layer/Flex';
 
-import { addToCart, removeFromCart, removeItemCompletely } from '@/features/products/CartSlice';
+import { addToCart, removeFromCart, removeItemCompletely } from '@/features/products/productsCartSlice';
 
 const Cart = () => {
   const cart = useSelector((state) => state.cart);

@@ -11,16 +11,16 @@ import { FaArrowLeft, FaCheckCircle, FaStar } from "react-icons/fa";
 import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
 
-import { useGetProductsQuery } from "@/features/products/apiProducts";
-import { addToCart, removeFromCart } from "@/features/products/CartSlice";
+import { addToCart, removeFromCart } from "@/features/products/productsCartSlice";
 import { openMiniCart } from "@/features/miniCart/miniCartSlice";
+import { useGetProductsQuery } from "@/features/ApiConnect";
 
 const ProductDetail = () => {
   const {id} = useParams();
   const dispatch = useDispatch();
 
-  const { cartItems } = useSelector((state) => state.cart);
   const { data, isLoading, error } = useGetProductsQuery(id);
+  const { cartItems } = useSelector((state) => state.productsCart);
 
   const cartProduct = cartItems.find(item => item.id === parseInt(id));
   const productQuantity = cartProduct ? cartProduct.quantity : 0;

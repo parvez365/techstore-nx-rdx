@@ -3,26 +3,27 @@ import React, { useEffect, useMemo, useState, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Flex from "@/components/layer/Flex";
-import { FiShoppingCart, FiSearch, FiX } from "react-icons/fi";
+import { FiShoppingCart } from "react-icons/fi";
 import { useDispatch, useSelector } from "react-redux";
 
 import SortProducts from "@/components/SortProducts";
 
-import { useGetProductsQuery } from "./apiProducts";
-import { addToCart, loadCartFromStorage } from "./CartSlice";
+import { useGetProductsQuery } from "../ApiConnect";
+import { addToCart, loadCartFromStorage } from "./productsCartSlice";
 import { openMiniCart } from "../miniCart/miniCartSlice";
+import { clearSearch } from "../search/searchSlice";
 
-const ProductCard = ({ startLimit, endLimit, showCount = 4, MarginY, widthCuz, flexGap, paddingCuz, imageWidth, imageHeight, paddingY, textCuz, leadingCuz, sortHidden, pagingHidden }) => {
+const ProductCard = ({ startLimit, endLimit, showCount, MarginY, widthCuz, flexGap, paddingCuz, imageWidth, imageHeight, paddingY, textCuz, leadingCuz, sortHidden, pagingHidden }) => {
   const dispatch = useDispatch();
   const [cartStatus, setCartStatus] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
   const [sortedProducts, setSortedProducts] = useState([]);
 
-  const { data: apiResponse={}, error, isLoading } = useGetProductsQuery();
-  const products = Array.isArray(apiResponse?.products) ? apiResponse.products : [];
+  const { data={}, error, isLoading } = useGetProductsQuery();
+  const products = Array.isArray(data?.products) ? data.products : [];
+
+  const cartItems = useSelector((state) => state.productsCart?.cartItems || []);
   const searchQuery = useSelector((state) => state.search?.query || "");
-  const cart = useSelector((state) => state.cart);
-  const cartItems = cart.cartItems || [];
 
   // Memoized cart status update
   const updateCartStatus = useCallback(() => {

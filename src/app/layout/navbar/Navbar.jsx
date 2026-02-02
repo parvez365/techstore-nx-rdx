@@ -28,8 +28,8 @@ const Navbar = () => {
   const [showSearch, setShowSearch] = useState(false);
   const [user, setUser] = useState(false);
 
-  const cartQnt = useSelector((state) => state.cart);
-  const isMiniCartOpen = useSelector((state) => state.miniCart.isMiniCartOpen);
+  const cart = useSelector((state) => state.productsCart?.cartItems);
+  const miniCartOpen = useSelector((state) => state.miniCart?.isMiniCartOpen);
 
   const dispatch = useDispatch();
   const pathname = usePathname();
@@ -192,7 +192,7 @@ const Navbar = () => {
                 ) : (
                   <div className="flex items-center">
                     <button onClick={handleSearch} aria-label="Close search">
-                      <IoCloseSharp size={24} className="absolute top-2 right-0 text-black cursor-pointer" />
+                      <IoCloseSharp size={22} className="absolute top-2.25 right-0 text-black cursor-pointer" />
                     </button>
                     <MenuSearch />
                   </div>
@@ -207,9 +207,9 @@ const Navbar = () => {
               <ThemeToggle />
 
               {/* Shopping Cart Part */}
-              <div className="mt-1.5 relative" ref={cartRef}>
+              <div className="mt-2 relative" ref={cartRef}>
                 <span className="absolute -top-2 -right-3 w-4 h-4 rounded-full bg-fieldCuz lg:bg-secondary flex items-center justify-center font-medium text-xs text-secondary lg:text-white">
-                  {cartQnt.cartItems.length}
+                  {cart.length}
                 </span>
                 <button
                   onClick={handleCartClick} 
@@ -217,7 +217,7 @@ const Navbar = () => {
                 >
                   <FiShoppingCart className="text-xl text-white lg:text-black cursor-pointer" />
                 </button>
-                { isMiniCartOpen && <MiniCart /> }
+                { miniCartOpen && <MiniCart /> }
               </div>
 
               {/* Profile Account Part */}

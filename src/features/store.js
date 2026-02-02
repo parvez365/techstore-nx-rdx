@@ -1,16 +1,16 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { ApiProducts } from "./products/apiProducts";
+import { ApiConnect } from "./ApiConnect";
 
 const store = configureStore({
   reducer: {
-    [ApiProducts.reducerPath]: ApiProducts.reducer,
-    cart: require("./products/CartSlice").default,
+    [ApiConnect.reducerPath]: ApiConnect.reducer,
+    productsCart: require("./products/productsCartSlice").default,
     miniCart: require("./miniCart/miniCartSlice").default,
     search: require("./search/searchSlice").default,
   },
 
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(ApiProducts.middleware),
+    getDefaultMiddleware().concat(ApiConnect.middleware),
 });
 
 export default store;
