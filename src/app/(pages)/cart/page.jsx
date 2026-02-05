@@ -12,7 +12,7 @@ import Flex from '@/components/layer/Flex';
 import { addToCart, removeFromCart, removeItemCompletely } from '@/features/products/productsCartSlice';
 
 const Cart = () => {
-  const cart = useSelector((state) => state.cart);
+  const cart = useSelector((state) => state.productsCart);
   const dispatch = useDispatch();
 
   const handleIncrement = (item) => {
@@ -43,9 +43,9 @@ const Cart = () => {
           <h2 className='font-medium text-base leading-6 uppercase tracking-wider'>Total</h2>
         </div>
       </div>
-      <div>
+      <div className='py-10'>
         { cart.cartItems.length === 0 ? (
-            <div className="py-10 text-center border-b border-borderCuz">
+            <div className="text-center border-b border-borderCuz">
               <p className=" mb-5 text-lg text-gray-600">Your cart is currently empty</p>
               <Link href="/" className="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-800 transition-colors font-medium">
                 <FaArrowLeft size={20} />
@@ -67,20 +67,19 @@ const Cart = () => {
                       className="rounded-lg object-cover bg-fieldCuz"
                     />
                     <div className='w-46.75 xs:w-63.5 lg:w-72'>
-                      <div>
-                        <h4 className="font-medium text-lg truncate max-w-xs">
-                          {item.title}
-                        </h4>
-                        <p className="mt-1.5 font-normal text-sm max-w-xs line-clamp-2 text-gray-600">
-                          {item.description}
-                        </p>
-                      </div>
+                      <h4 className="font-medium text-lg truncate max-w-xs">
+                        {item.title}
+                      </h4>
+                      <p className="mt-1.5 font-normal text-sm max-w-xs line-clamp-2 text-gray-600">
+                        {item.description}
+                      </p>
                     </div>
-                    <div className="">
-                      <button onClick={() => handleRemoveItem(item.id)} className="py-1 px-2 rounded-sm border border-borderCuz text-sm text-red-600 hover:text-red-800">
-                        <FaXmark size={16} />
-                      </button>
-                    </div>
+                    <button 
+                      onClick={() => handleRemoveItem(item.id)}
+                      className="py-1 px-2 rounded-sm border border-borderCuz text-sm text-red-600 hover:text-red-800"
+                    >
+                      <FaXmark size={16} />
+                    </button>
                   </Flex>
                   
                   <div className='w-80 md:w-77.5 lg:w-115 xl:w-162 mt-6 md:mt-0 xs:ml-17 md:ml-0 flex items-center justify-between'>
@@ -94,7 +93,9 @@ const Cart = () => {
                     {/* Quantity column - Need to add quantity controls */}
                     <div className="text-center w-24">
                       <div className="flex items-center justify-center space-x-2">
-                        <button onClick={() => handleDecrement(item.id)} className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50"
+                        <button 
+                          onClick={() => handleDecrement(item.id)} 
+                          className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50"
                           disabled={item.quantity <= 1}
                         >
                           -
@@ -102,7 +103,10 @@ const Cart = () => {
                         <span className="font-medium">
                           {item.quantity}
                         </span>
-                        <button onClick={() => handleIncrement(item)} className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50">
+                        <button 
+                          onClick={() => handleIncrement(item)} 
+                          className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50"
+                        >
                           +
                         </button>
                       </div>
@@ -130,11 +134,13 @@ const Cart = () => {
                 ${cart.cartItems.length > 0 ? cart.cartItems.reduce((total, item) => total + (item.price * item.quantity), 0).toFixed(2) : "0.00"}
               </span>
             </Flex>
-            <p className="mb-4 text-sm text-gray-600">Taxes and shipping calculated at checkout</p>
-            <Link href="/checkout" className="block">
-              <button className="w-full h-12 bg-secondary rounded-[48px] font-semibold text-white hover:bg-secondary/90 transition-colors">
+            <p className="mb-4 text-sm text-gray-600">
+              Taxes and shipping calculated at checkout
+            </p>
+            <Link href="/checkout"
+              className="block w-full h-12 rounded-[48px] bg-secondary hover:bg-secondary/90 transition-colors font-semibold text-white flex items-center justify-center"
+            >
                 Check Out
-              </button>
             </Link>
             <div className="mt-6">
               <Link href="/" className="inline-flex items-center gap-2 font-medium text-indigo-600 hover:text-indigo-800 transition-colors">

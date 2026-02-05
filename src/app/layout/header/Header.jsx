@@ -24,6 +24,10 @@ const Header = () => {
     }
   },[])
 
+  const handleShopInfo = () => {
+    setShopInfo(!shopInfo);
+  }
+
   return (
     <div className=" bg-darkCuz z-50">
       <div className="py-3 max-w-7xl mx-auto px-1 relative">
@@ -36,7 +40,7 @@ const Header = () => {
           <div className="relative">
             <h4 className="ml-15 xsl:ml-16 md:ml-23 lg:ml-0 flex items-center gap-1.5 font-semibold text-[10.5px] xsl:text-xs text-hoverCuz">
               Mon-Thu : <span className="text-white">9:00 AM - 5:30 PM</span>
-              <button onClick={()=>(setShopInfo(!shopInfo))} ref={shopInfoRef}>
+              <button onClick={handleShopInfo} ref={shopInfoRef}>
                 <FaAngleDown className="text-sm text-white cursor-pointer" />
                 { shopInfo && <ShopInformation /> }
               </button>

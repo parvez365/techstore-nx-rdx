@@ -2,9 +2,10 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useDispatch, useSelector } from "react-redux";
 import { FaArrowLeft } from "react-icons/fa";
 import { FaPlus, FaMinus, FaCircleXmark } from "react-icons/fa6";
-import { useDispatch, useSelector } from "react-redux";
 
 import Flex from "@/components/layer/Flex";
 import paypal from "@/assets/icons/paypal.png";
@@ -12,8 +13,9 @@ import paypal from "@/assets/icons/paypal.png";
 import { addToCart, removeFromCart, removeItemCompletely } from "@/features/products/productsCartSlice";
 
 const MiniCart = () => {
-  const cart = useSelector((state) => state.productsCart?.cartItems);
+  const route = useRouter();
   const dispatch = useDispatch();
+  const cart = useSelector((state) => state.productsCart?.cartItems);
 
   const handleIncrement = (e, newItem) => {
     e.stopPropagation();
@@ -28,6 +30,14 @@ const MiniCart = () => {
   const handleRemoveItem = (e, itemId) => {
     e.stopPropagation();
     dispatch(removeItemCompletely(itemId));
+  }
+
+  const handleGoToCheckout = () => {
+    route.push("/checkout")
+  }
+
+  const handleGoToPaypalCheckout = () => {
+    route.push("/paypal-checkout")
   }
 
   return (
@@ -130,22 +140,22 @@ const MiniCart = () => {
           </div>
               
           <div className="flex justify-center">
-            <Link href="/checkout">
-              <h4 className="w-60 h-10 bg-secondary rounded-[48px] flex justify-center items-center font-semibold text-sm text-white hover:bg-secondary/90 transition-colors">
+            <button onClick={handleGoToCheckout}>
+              <span className="w-60 h-10 bg-secondary rounded-[48px] flex justify-center items-center font-semibold text-sm text-white hover:bg-secondary/90 transition-colors">
                 Go to Checkout
-              </h4>
-            </Link>
+              </span>
+            </button>
           </div>
               
           <div className="mt-1.5 flex justify-center">
-            <Link href="/paypal-checkout">
+            <button onClick={handleGoToPaypalCheckout}>
               <Flex className="items-center justify-between px-10 py-2.5 rounded-[48px] bg-[#FFB800] cursor-pointer hover:bg-[#FFB800]/90 transition-colors">
                 <span className="mr-2 font-semibold text-xs leading-4 text-black">
                   Check out with
                 </span>
                 <Image src={paypal} alt="paypal" className="w-18 h-4.5"/>
               </Flex>
-            </Link>
+            </button>
           </div>
         </div>
     </div>
