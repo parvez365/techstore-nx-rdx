@@ -120,16 +120,16 @@ const Footer = () => {
               </Flex>
               <div className="hidden md:flex items-center gap-2">
                 <Link href="/" className="w-8.5 h-5.5 rounded-sm bg-white flex items-center justify-center">
-                <Image src={paypal} alt='Paypal'/>
+                  <Image src={paypal} alt='Paypal'/>
                 </Link>
                 <Link href="/" className="w-8.5 h-5.5 rounded-sm bg-white flex items-center justify-center">
-                <Image src={visa} alt='visa'/>
+                  <Image src={visa} alt='visa'/>
                 </Link>
                 <Link href="/" className="w-8.5 h-5.5 rounded-sm bg-white flex items-center justify-center">
-                <Image src={master} alt='master'/>
+                  <Image src={master} alt='master'/>
                 </Link>
                 <Link href="/" className="w-8.5 h-5.5 rounded-sm bg-white flex items-center justify-center">
-                <Image src={express} alt='express'/>
+                  <Image src={express} alt='express' className='w-auto h-auto'/>
                 </Link>
               </div>
               <Flex className="items-center justify-center gap-2">

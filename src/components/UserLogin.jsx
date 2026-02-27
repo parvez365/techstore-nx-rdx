@@ -5,38 +5,39 @@ import Image from 'next/image';
 import { FaUserCheck } from "react-icons/fa";
 import { IoEyeOutline } from "react-icons/io5";
 import { useLoginMutation } from '@/features/ApiConnect';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 import Container from '@/components/layer/Container';
 import Flex from '@/components/layer/Flex';
 
-const login = () => {
+const UserLogin = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [login, {data, isLoading, isError}] = useLoginMutation();
+  const [login, { data, isLoading, isSuccess }] = useLoginMutation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await login({ username, password});
-    } catch (error) {
-      console.log(error);
-    } finally {
+      await login({ username, password });
       setUsername('');
       setPassword('');
+    } catch (error) {
+      console.log('Login failed:', error);
     }
   };
 
-  useEffect(() =>{
-    if (data && !isLoading && !isError) {
-      console.log('Login successful:', data);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectTo = searchParams.get('redirect_to') || '/';
+
+  useEffect(() => {
+    if (isSuccess && data) {
+      router.push(redirectTo);
     }
-  }, [data, isLoading, isError]);
+  }, [data, isSuccess, router, redirectTo]);
 
   return (
-    <Container>
-      <div className="bg-fieldCuz">
-        <div className="min-h-screen flex flex-col items-center justify-center py-6 px-4">
-          <div className="max-w-120 w-full">
+      <div className="max-w-120 w-full">
             <div className="p-6 sm:p-8 rounded-2xl bg-white border border-gray-200 shadow-sm">
               <Link href="/">
                 <Image 
@@ -44,12 +45,19 @@ const login = () => {
                   alt="logo"
                   width={40}
                   height={40}
-                  className="mb-4 mx-auto block" />
+                  className="w-auto h-auto mb-4 mx-auto block"/>
               </Link>
               <h1 className="font-semibold text-center text-2xl text-slate-900">Sign in</h1>
-              <form className="mt-8 space-y-6">
+              
+              {redirectTo !== '/' && (
+                <p className="text-sm text-center text-blue-600 mt-2">
+                  Please login to continue to {redirectTo}
+                </p>
+              )}
+              
+              <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
                 <div>
-                  <label className="mb-2 font-medium text-sm text-slate-900 block">User name</label>
+                  <label className="mb-2 font-medium text-sm text-slate-900 block">Username</label>
                   <Flex className="items-center relative">
                     <input 
                       name="username"
@@ -58,7 +66,6 @@ const login = () => {
                       onChange={(e) => setUsername(e.target.value)}
                       value={username}
                       className="w-full text-slate-900 text-sm border border-slate-300 px-4 py-3 pr-8 rounded-md outline-blue-600" 
-                      placeholder="Enter user name"
                     />
                     <FaUserCheck className='w-5 h-5 absolute right-3 text-gray-300' />
                   </Flex>
@@ -73,7 +80,6 @@ const login = () => {
                       onChange={(e) => setPassword(e.target.value)}
                       value={password}
                       className="w-full text-slate-900 text-sm border border-slate-300 px-4 py-3 pr-8 rounded-md outline-blue-600"
-                      placeholder="Enter password"
                     />
                     <IoEyeOutline className='w-5 h-5 absolute right-3.5 text-gray-300' />
                   </Flex>
@@ -96,16 +102,14 @@ const login = () => {
                 <div className="!mt-12">
                   <button 
                     type="submit"
-                    onClick={handleSubmit}
                     className="w-full py-2 px-4 text-[15px] font-medium tracking-wide rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none cursor-pointer"
                   >
-                    {
-                      isLoading ? 'Signing in...' : 'Sign in'
-                    }
+                    {isLoading ? 'Signing in...' : 'Sign in'}
                   </button>
                 </div>
                 <p className="text-slate-900 text-sm !mt-6 text-center">Don't have an account? 
-                  <Link href="/register" 
+                  <Link 
+                    href="/account/register"
                     className="text-blue-600 hover:underline ml-1 whitespace-nowrap font-semibold"
                   >
                     Register
@@ -113,11 +117,8 @@ const login = () => {
                 </p>
               </form>
             </div>
-          </div>
-        </div>
       </div>
-    </Container>
   )
 }
 
-export default login;
+export default UserLogin;

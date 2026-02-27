@@ -223,7 +223,7 @@ const ProductCard = ({ startLimit, endLimit, showCount, MarginY, widthCuz, flexG
                         </div>
                       </Flex>
 
-                      {/* Product Description */}
+                      {/* Product Title */}
                       <Link href={`/product/${product.id}`} className="text-center">
                         <h3 className={`font-semibold ${textCuz || 'text-xl'} ${leadingCuz || 'leading-8'} text-gray-800 truncate`}>
                           {product.title || 'Untitled Product'}

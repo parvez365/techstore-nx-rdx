@@ -138,7 +138,7 @@ const Cart = () => {
               Taxes and shipping calculated at checkout
             </p>
             <Link href="/checkout"
-              className="block w-full h-12 rounded-[48px] bg-secondary hover:bg-secondary/90 transition-colors font-semibold text-white flex items-center justify-center"
+              className="w-full h-12 rounded-[48px] bg-secondary hover:bg-secondary/90 transition-colors font-semibold text-white flex items-center justify-center"
             >
                 Check Out
             </Link>

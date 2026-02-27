@@ -11,11 +11,11 @@ import { FaArrowLeft, FaCheckCircle, FaStar } from "react-icons/fa";
 import Container from "@/components/layer/Container";
 import Flex from "@/components/layer/Flex";
 
-import { addToCart, removeFromCart } from "@/features/products/productsCartSlice";
-import { openMiniCart } from "@/features/miniCart/miniCartSlice";
 import { useGetProductsQuery } from "@/features/ApiConnect";
+import { openMiniCart } from "@/features/miniCart/miniCartSlice";
+import { addToCart, removeFromCart } from "@/features/products/productsCartSlice";
 
-const ProductDetail = () => {
+const productDetails = () => {
   const {id} = useParams();
   const dispatch = useDispatch();
 
@@ -29,22 +29,23 @@ const ProductDetail = () => {
   // const handleAddToCart = (product) => { dispatch(addToCart(product)) router.push("/cart") };
 
   const handleIncrement = (product) => {
-      dispatch(addToCart(product));
-    };
+    dispatch(addToCart(product));
+  };
   
-    const handleDecrement = (id) => {
-      dispatch(removeFromCart(id));
-    };
+  const handleDecrement = (id) => {
+    dispatch(removeFromCart(id));
+  };
 
-    const handleAddToCart = (product) => {
-        dispatch(addToCart(product));
-      };
+  const handleAddToCart = (product) => {
+    dispatch(addToCart(product));
+  };
 
-    const handleViewCart = () => {
-        dispatch(openMiniCart());
-      };
+  const handleViewCart = () => {
+    dispatch(openMiniCart());
+  };
 
-    const productInCart = cartItems.some(item => item.id === parseInt(id));
+  const productInCart = cartItems.some(item => item.id === parseInt(id));
+
   if (isLoading) {
     return (
       <Container className="my-12">
@@ -66,7 +67,10 @@ const ProductDetail = () => {
           <p className="text-red-500 mb-4">
             {error?.message || "Unknown error"}
           </p>
-          <button onClick={() => window.location.reload()} className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+          <button 
+            onClick={() => window.location.reload()}
+            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+          >
             Retry
           </button>
         </div>
@@ -77,7 +81,7 @@ const ProductDetail = () => {
   const product = data.products.find(p => p.id === parseInt(id)) || data.products[id - 1];
   
   return (
-    product ? (  
+    product ? (
       <Container className="my-6">
         <div className="w-full mx-auto bg-white px-4 sm:px-6 md:px-0">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mx-auto md:px-2">
@@ -259,4 +263,4 @@ const ProductDetail = () => {
   );
 }
 
-export default ProductDetail;
+export default productDetails;

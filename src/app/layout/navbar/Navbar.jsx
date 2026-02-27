@@ -6,12 +6,12 @@ import { FiSearch, FiShoppingCart } from "react-icons/fi";
 import { IoCloseSharp } from "react-icons/io5";
 import { usePathname } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
-import { closeMiniCart, toggleMiniCart } from "@/features/miniCart/miniCartSlice";
+import { toggleMiniCart } from "@/features/miniCart/miniCartSlice";
 
 import Header from "../header/Header";
 import ResponsiveMenu from "./ResponsiveMenu";
-import ProductCard from "@/features/products/ProductCard";
 import HoverSlider from "./HoverMenu/HoverSlider";
+import ProductCard from "@/features/products/ProductCard";
 import ThemeToggle from "./ThemeToggle";
 import MenuSearch from "@/features/search/MenuSearch";
 import MiniCart from "@/features/miniCart/MiniCart";
@@ -26,7 +26,7 @@ const Navbar = () => {
   let navbarMenu = MenuData;
 
   const [showSearch, setShowSearch] = useState(false);
-  const [user, setUser] = useState(false);
+  const [showUserMenu, setShowUserMenu] = useState(false);
 
   const cart = useSelector((state) => state.productsCart?.cartItems);
   const miniCartOpen = useSelector((state) => state.miniCart?.isMiniCartOpen);
@@ -42,35 +42,31 @@ const Navbar = () => {
     setShowSearch(!showSearch)
   }
 
-  const cartRef = useRef(null)
   const userRef = useRef(null)
 
   useEffect(()=>{
-    const handleClose = function (e) {
-      const miniCartElement = document.querySelector('.miniCartComponent');
-      if (cartRef.current && !cartRef.current.contains(e.target) &&
-          miniCartElement && !miniCartElement.contains(e.target)) {
-        dispatch(closeMiniCart());
-      }
+    const handleCloseUserMenu = function (e) {
       if (userRef.current && !userRef.current.contains(e.target)) {
-        setUser(false)
+        setShowUserMenu(false)
       }
     }
-    document.addEventListener("mousedown", handleClose);
+    document.addEventListener("mousedown", handleCloseUserMenu);
     return () => {
-      document.removeEventListener("mousedown", handleClose);
+      document.removeEventListener("mousedown", handleCloseUserMenu);
     };
-  },[dispatch]);
+  },[]);
 
   const handleCartClick = () => {
     dispatch(toggleMiniCart());
-    setUser(false);
+    setShowUserMenu(false);
   };
 
   const handleUserClick = () => {
-    setUser(!user)
-    if (!user) {
-      dispatch(closeMiniCart());
+    setShowUserMenu(!showUserMenu)
+    if (!showUserMenu) {
+      if (miniCartOpen) {
+        dispatch(toggleMiniCart());
+      }
     }
   }
 
@@ -207,17 +203,18 @@ const Navbar = () => {
               <ThemeToggle />
 
               {/* Shopping Cart Part */}
-              <div className="mt-2 relative" ref={cartRef}>
+              <div className="mt-2 relative">
                 <span className="absolute -top-2 -right-3 w-4 h-4 rounded-full bg-fieldCuz lg:bg-secondary flex items-center justify-center font-medium text-xs text-secondary lg:text-white">
                   {cart.length}
                 </span>
                 <button
                   onClick={handleCartClick} 
                   className="inline-block relative z-10"
+                  data-cart-button="true" // Add this for the MiniCart to identify
                 >
                   <FiShoppingCart className="text-xl text-white lg:text-black cursor-pointer" />
                 </button>
-                { miniCartOpen && <MiniCart /> }
+                {miniCartOpen && <MiniCart />}
               </div>
 
               {/* Profile Account Part */}
@@ -227,7 +224,7 @@ const Navbar = () => {
                     <Image src={prvz} alt="User Profile" className="w-8.75 h-8.75 rounded-full p-0.5 cursor-pointer" />
                   </button>
                 </div>
-                {user && <MenuUser />}
+                {showUserMenu && <MenuUser />}
               </div>
             </Flex>
           </div>

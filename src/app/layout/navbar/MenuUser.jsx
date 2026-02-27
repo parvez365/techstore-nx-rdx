@@ -1,38 +1,60 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const MenuUser = () => {
+  const [isVisible, setIsVisible] = useState(true);
+  const userRef = useRef(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    const handleClose = (e) => {
+      if (userRef.current && !userRef.current.contains(e.target)) {
+        setIsVisible(false);
+      }
+    }
+
+    document.addEventListener("click", handleClose);
+    return () => {
+      document.removeEventListener("click", handleClose);
+    };
+  }, []);
+
+  const handleSignIn = (e) => {
+    e.stopPropagation();
+    setIsVisible(false);
+    router.push("/account/login");
+  }
+
+  const handleRegister = (e) => {
+    e.stopPropagation();
+    setIsVisible(false);
+    router.push("/account/register");
+  }
+
+  if (!isVisible) return null;
+
   return (
-    <div className="w-52 py-4 border border-borderCuz bg-fieldCuz absolute top-17 right-0 -translate-y-4 z-50">
+    <div ref={userRef} className="w-52 py-4 border border-borderCuz bg-fieldCuz absolute top-17 right-0 -translate-y-4 z-50">
       <div className="shape w-3 h-3 rounded-sm border-t border-l border-borderCuz rotate-45 bg-fieldCuz absolute right-3 -top-1.5"></div>
       <div className="profile px-6">
-        <div className="text-start">
-          <Link href="/">
-            <h3 className="my-1.5 font-semibold text-sm leading-7 text-black">
-              My Account
-            </h3>
-          </Link>
-          <Link href="/">
-            <h3 className="my-1.5 font-semibold text-sm leading-7 text-black">
-              My Wish List (0)
-            </h3>
-          </Link>
-          <Link href="/">
-            <h3 className="my-1.5 font-semibold text-sm leading-7 text-black">
-              Compare (0)
-            </h3>
-          </Link>
-          <Link href="/register">
-            <h3 className="my-1.5 font-semibold text-sm leading-7 text-black">
-              Create an Account
-            </h3>
-          </Link>
-          <Link href="/login">
-            <h3 className="my-1.5 font-semibold text-sm leading-7 text-black">
-              Sign In
-            </h3>
-          </Link>
-        </div>
+        <ul className="flex flex-col gap-1.5">
+          <li className="font-semibold text-sm leading-7 text-black">
+            <Link href="/account/login?redirect_to=/account">My Account</Link>
+          </li>
+          <li className="font-semibold text-sm leading-7 text-black">
+            <Link href="/">My Wish List (0)</Link>
+          </li>
+          <li className="font-semibold text-sm leading-7 text-black">
+            <Link href="/">Compare (0)</Link>
+          </li>
+          <li className="font-semibold text-sm leading-7 text-black">
+            <button onClick={handleRegister}>Create Account</button>
+          </li>
+          <li className="font-semibold text-sm leading-7 text-black">
+            <button onClick={handleSignIn}>Sign In</button>
+          </li>
+        </ul>
       </div>
     </div>
   );

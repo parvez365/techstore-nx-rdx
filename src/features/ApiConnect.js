@@ -17,10 +17,17 @@ export const ApiConnect = createApi({
         body: credentials,
       })
     }),
+    logout : builder.mutation({
+      query: (credentials) => ({
+        url: "/users/logout",
+        method: "POST",
+        body: credentials,
+      })
+    }),
     getProducts: builder.query({
       query: () => "/products",
     }),
   }),
 });
 
-export const { useLoginMutation, useGetProductsQuery } = ApiConnect;
+export const { useLoginMutation, useLogoutMutation, useGetProductsQuery } = ApiConnect;

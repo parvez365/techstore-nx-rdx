@@ -23,7 +23,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn(`${poppins.className} antialiased flex flex-col min-h-screen`)}>
+      <body className={cn(`${poppins.className} antialiased flex flex-col min-h-dvh`)}>
         <ReduxProviders>
           <ThemeProviders>
             <Navbar />
@@ -31,6 +31,7 @@ export default function RootLayout({ children }) {
               {children}
             </main>
             <Footer />
+            <div id="portal-root"></div>
             <ToastContainer />
           </ThemeProviders>
         </ReduxProviders>
