@@ -6,12 +6,11 @@ import { FiSearch, FiShoppingCart } from "react-icons/fi";
 import { IoCloseSharp } from "react-icons/io5";
 import { usePathname } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
-import { toggleMiniCart } from "@/features/miniCart/miniCartSlice";
+import { toggleMiniCart, closeMiniCart } from "@/features/miniCart/miniCartSlice";
 
 import Header from "../header/Header";
+import HoverMenu from "./HoverMenu/HoverMenuCom";
 import ResponsiveMenu from "./ResponsiveMenu";
-import HoverSlider from "./HoverMenu/HoverSlider";
-import ProductCard from "@/features/products/ProductCard";
 import ThemeToggle from "./ThemeToggle";
 import MenuSearch from "@/features/search/MenuSearch";
 import MiniCart from "@/features/miniCart/MiniCart";
@@ -43,6 +42,7 @@ const Navbar = () => {
   }
 
   const userRef = useRef(null)
+  const cartRef = useRef(null)
 
   useEffect(()=>{
     const handleCloseUserMenu = function (e) {
@@ -56,18 +56,26 @@ const Navbar = () => {
     };
   },[]);
 
-  const handleCartClick = () => {
+  const handleCartClick = (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    
+    if (showUserMenu) {
+      setShowUserMenu(false);
+    }
+    
     dispatch(toggleMiniCart());
-    setShowUserMenu(false);
   };
 
-  const handleUserClick = () => {
-    setShowUserMenu(!showUserMenu)
-    if (!showUserMenu) {
-      if (miniCartOpen) {
-        dispatch(toggleMiniCart());
-      }
+  const handleUserClick = (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    
+    if (miniCartOpen) {
+      dispatch(closeMiniCart());
     }
+    
+    setShowUserMenu(!showUserMenu);
   }
 
   return (
@@ -86,88 +94,16 @@ const Navbar = () => {
                 <ul className="flex items-center justify-between">
                   {navbarMenu.map((item) => (
                     <li key={item.id} className="group">
-                      <Link href={item.path} 
-                        className={`mx-1.5 px-0.75 lgx:px-1.5 py-6 font-semibold text-[13px] lgx:text-sm text-black cursor-pointer ${ isActive(item.path) ? 'text-secondary' : '' }`}
+                      <Link href={item.path}
+                        className={`mx-1.5 px-0.75 lgx:px-1.5 py-4 font-semibold text-[13px] lgx:text-sm text-black ${ isActive(item.path) ? 'text-secondary' : '' } cursor-pointer inline-block`}
                       >
                         {item.name}
                       </Link>
-
-                      {/* Hover Menu Part Start  */}
-                      {item.hoverMenuList && (
-                        <div className="grid grid-cols-8 grid-rows-7 w-full h-142.5 border-1 border-borderCuz bg-fieldCuz group-hover:opacity-100 opacity-0 group-hover:visible invisible absolute top-17.25 left-0 z-50">
-                          <div className="col-span-2 row-span-5 border-r border-borderCuz">
-                            <ul>
-                              {item.hoverMenuList.map((i) => (
-                                <li key={i.id} className="group/inner_01 w-full p-4 hover:bg-gray-100">
-                                  <Link href={i.path} 
-                                    className={`font-semibold text-[13px] lgx:text-sm text-black cursor-pointer ${ isActive(i.path) ? 'text-secondary' : '' }`}
-                                  >
-                                    {i.name}
-                                  </Link>
-
-                                  {/* Inner Hover Menu Part Start - 01 */}
-                                  {i.innerHoverMenuList_01 && (
-                                    <div className="grid grid-cols-8 grid-rows-4 w-189 lgx:w-239.5 h-101.5 bg-fieldCuz group-hover/inner_01:opacity-100 opacity-0 group-hover/inner_01:visible invisible absolute top-0 left-63 lgx:left-79.75 z-30">
-                                      <div className="col-span-3 lgx:col-span-2 row-span-4 bg-fieldCuz border-r border-borderCuz">
-                                        <ul>
-                                          {i.innerHoverMenuList_01.map((inner_01) => (
-                                            <li key={inner_01.id} className="group/inner_02 w-full p-4 hover:bg-gray-100 relative">
-                                              <Link href={inner_01.path} 
-                                                className={`font-semibold text-[13px] lgx:text-sm text-black cursor-pointer ${ isActive(inner_01.path) ? 'text-secondary' : '' }`}
-                                              >
-                                                {inner_01.name}
-                                              </Link>
-
-                                              {/* Inner Hover Menu Part Start - 02 */}
-                                              {inner_01.innerHoverMenuList_02 && (
-                                                <div className="grid grid-cols-6 grid-rows-2 w-120.25 lgx:w-179.25 h-101.5 bg-fieldCuz group-hover/inner_02:opacity-100 opacity-0 group-hover/inner_02:visible invisible absolute top-0 left-69 lgx:left-59.75 z-30">
-                                                  <div className="col-span-3 lgx:col-span-2 row-span-2 bg-fieldCuz border-l border-r border-borderCuz">
-                                                    <ul>
-                                                      {inner_01.innerHoverMenuList_02.map((inner_02) => (
-                                                        <li key={inner_02.id} className="p-4 hover:bg-gray-100">
-                                                          <Link href={inner_02.path} 
-                                                            className={`font-semibold text-[13px] lgx:text-sm text-black cursor-pointer ${ isActive(inner_02.path) ? 'text-secondary' : '' }`}
-                                                          >
-                                                            {inner_02.name}
-                                                          </Link>
-                                                        </li>
-                                                      ))}
-                                                    </ul>
-                                                  </div>
-                                                  <div className="col-span-3 lgx:col-span-4 row-span-2">
-                                                    <ProductCard startLimit={2} endLimit={4} showCount={1} flexGap="gap-3.25" MarginY="my-1.5" widthCuz="w-56" paddingCuz="p-4" imageWidth={138} imageHeight={120} paddingY="py-4" textCuz="text-lg" leadingCuz="leading-7" sortHidden="hidden" pagingHidden="hidden" />
-                                                  </div>
-                                                </div>
-                                              )}
-                                              {/* Inner Hover Menu Part End - 02 */}
-                                                
-                                            </li>
-                                          ))}
-                                        </ul>
-                                      </div>
-                                      <div className="col-span-5 lgx:col-span-6 row-span-4">
-                                        <ProductCard startLimit={1} endLimit={4} showCount={2} flexGap="gap-3.25" MarginY="my-1.5" widthCuz="w-56" paddingCuz="p-4" imageWidth={138} imageHeight={120} paddingY="py-4" textCuz="text-lg" leadingCuz="leading-7" sortHidden="hidden" pagingHidden="hidden" />
-                                      </div>
-                                    </div>
-                                  )}
-                                  {/* Inner Hover Menu Part End - 01 */}
-
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                          <div className="col-span-6 row-span-5">
-                            <ProductCard startLimit={0} endLimit={4} showCount={3} flexGap="gap-3.25" MarginY="my-1.5" widthCuz="w-56" paddingCuz="p-4" imageWidth={138} imageHeight={120} paddingY="py-4" textCuz="text-lg" leadingCuz="leading-7" sortHidden="hidden" pagingHidden="hidden" />
-                          </div>
-
-                          {/* Hover BrandLogo slider part */}
-                          <div className="col-span-8 row-span-2 p-4 border-t border-borderCuz">
-                            <HoverSlider />
-                          </div>
-                        </div>
-                      )}
-                      {/* Hover Menu Part End  */}
-
+                      {/* Hover Menu Part */}
+                      <div className="w-full h-142.5 absolute left-0 top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <HoverMenu item={item} />
+                      </div>
+                      
                     </li>
                   ))}
                   <button className="hidden lgx:block lgx:ml-2 px-3 lgx:px-5 py-1.5 border-3 border-secondary rounded-4xl font-semibold capitalize text-xs lgx:text-sm text-secondary cursor-pointer">
@@ -175,8 +111,9 @@ const Navbar = () => {
                   </button>
                 </ul>
               </div>
-              {/* Mobile Menu  */}
+              {/* Mobile Menu Part */}
               <ResponsiveMenu />
+
             </div>
             <Flex className="items-center gap-2.5 xs:gap-4 lgx:gap-6">
               {/* Search Bar Part */}
@@ -208,9 +145,10 @@ const Navbar = () => {
                   {cart.length}
                 </span>
                 <button
+                  ref={cartRef}
                   onClick={handleCartClick} 
                   className="inline-block relative z-10"
-                  data-cart-button="true" // Add this for the MiniCart to identify
+                  data-cart-button="true"
                 >
                   <FiShoppingCart className="text-xl text-white lg:text-black cursor-pointer" />
                 </button>
@@ -220,7 +158,10 @@ const Navbar = () => {
               {/* Profile Account Part */}
               <div className="ml-2 relative" ref={userRef}>
                 <div className="flex items-center justify-center w-9 h-9 rounded-full border-3 border-borderCuz">
-                  <button onClick={handleUserClick}>
+                  <button 
+                    onClick={handleUserClick}
+                    aria-label="User menu"
+                  >
                     <Image src={prvz} alt="User Profile" className="w-8.75 h-8.75 rounded-full p-0.5 cursor-pointer" />
                   </button>
                 </div>

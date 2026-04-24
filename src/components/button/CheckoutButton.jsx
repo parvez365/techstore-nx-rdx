@@ -1,27 +1,44 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
-import Flex from '../layer/Flex';
-import ModalPortal from '@/modal/ModalPortal';
+import Flex from '@/components/layer/Flex';
 import UserLogin from '@/components/UserLogin';
 
 const CheckoutButton = () => {
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const router = useRouter();
+
+  const handleCheckoutClick = (e) => {
+    e.preventDefault();
+    setIsLoginModalOpen(true);
+  };
+
+  const handleCloseLoginModal = () => {
+    setIsLoginModalOpen(false);
+  };
+
+  const handleLoginSuccess = () => {
+    router.push('/checkout');
+  };
+
   return (
     <>
-      <Link href="/account/login?redirect_to=/checkout">
+      <Link 
+          href="/account/login?redirect_to=/checkout"
+          onClick={handleCheckoutClick}>
         <Flex className="items-center justify-center font-semibold text-sm text-white w-60 h-10 rounded-[48px] bg-secondary hover:bg-secondary/90 transition-colors cursor-pointer">
           Go to Checkout
         </Flex>
       </Link>
-      <ModalPortal>
-        <div className="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
-          <Flex className='items-center justify-center min-h-dvh bg-darkCuz/50'>
-            <UserLogin />
-          </Flex>
-        </div>
-      </ModalPortal>
+
+      <UserLogin 
+        isOpen={isLoginModalOpen} 
+        onClose={handleCloseLoginModal}
+        onSuccess={handleLoginSuccess}
+      />
     </>
-  )
+  );
 }
 
 export default CheckoutButton;

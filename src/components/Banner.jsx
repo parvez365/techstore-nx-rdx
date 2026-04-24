@@ -75,7 +75,7 @@ const Banner = () => {
           {sliderImage.map((item) => (
             <div key={item.id}>
               <Link href={item.href} className="block relative after:content-[''] after:absolute after:top-0 after:left-0 after:w-full after:h-full after:bg-black/50 after:z-10 -z-10">
-                <Image className="w-full h-96" src={item.src} alt={item.alt} />
+                <Image src={item.src} alt={item.alt} loading='eager' className="w-full h-96" />
                 <h3 className="font-poppins font-bold text-sm sm:text-2xl text-white absolute bottom-4 left-2 sm:left-12 lg:left-40 lgx:left-56 z-20">
                   {item.title}
                 </h3>

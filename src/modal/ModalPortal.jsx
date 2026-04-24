@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 
 const ModalPortal = ({ children }) => {
   return createPortal(
-    <div>{children}</div>,
+    children,
     document.getElementById('portal-root')
   );
 }

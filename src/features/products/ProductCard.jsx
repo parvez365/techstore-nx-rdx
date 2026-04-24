@@ -205,11 +205,11 @@ const ProductCard = ({ startLimit, endLimit, showCount, MarginY, widthCuz, flexG
                         <Link href={`/product/${product.id}`}>
                           <Image
                             src={product.images?.[0] || '/default-product.png'}
-                            alt={product.title || 'Product image'}
+                            alt={product.title || 'Product title'}
                             loading="lazy"
                             width={imageWidth || 220}
                             height={imageHeight || 200}
-                            className="object-cover rounded-lg hover:scale-110 transition-all duration-700"
+                            className="w-auto h-auto object-cover rounded-lg hover:scale-110 transition-all duration-700"
                           />
                         </Link>
                       </div>

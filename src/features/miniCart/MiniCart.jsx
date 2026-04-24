@@ -2,9 +2,9 @@
 import React, { useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useDispatch, useSelector } from "react-redux";
 import { FaArrowLeft } from "react-icons/fa";
 import { FaPlus, FaMinus, FaCircleXmark } from "react-icons/fa6";
+import { useDispatch, useSelector } from "react-redux";
 
 import Flex from "@/components/layer/Flex";
 import paypal from "@/assets/icons/paypal.png";
@@ -16,6 +16,7 @@ import { closeMiniCart } from "@/features/miniCart/miniCartSlice";
 const MiniCart = () => {
   const dispatch = useDispatch();
   const cart = useSelector((state) => state.productsCart?.cartItems);
+  
   const miniCartRef = useRef(null);
 
   // Handle clicking outside to close the mini cart
@@ -71,16 +72,8 @@ const MiniCart = () => {
     >
       <div className="shape w-3 h-3 rounded-sm border-t border-l border-borderCuz rotate-45 bg-fieldCuz absolute right-12.75 xsl:right-4 -top-1.5"></div>
       
-      {/* Header with close button */}
-      <div className="flex justify-between items-center px-4 mb-2">
+      <div className="flex items-center justify-center mb-2">
         <h3 className="font-semibold text-lg leading-7 text-black">My Cart</h3>
-        <button 
-          onClick={() => dispatch(closeMiniCart())}
-          className="text-gray-400 hover:text-gray-600 transition-colors"
-          aria-label="Close cart"
-        >
-          <FaCircleXmark size={20} />
-        </button>
       </div>
         
       <div className="text-center pb-4 border-b border-borderCuz">

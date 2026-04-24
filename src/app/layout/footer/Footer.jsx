@@ -118,20 +118,20 @@ const Footer = () => {
                   <FaLinkedin />
                 </Link>
               </Flex>
-              <div className="hidden md:flex items-center gap-2">
+              <ul className="hidden md:flex items-center gap-2">
                 <Link href="/" className="w-8.5 h-5.5 rounded-sm bg-white flex items-center justify-center">
-                  <Image src={paypal} alt='Paypal'/>
+                  <Image src={paypal} alt='Paypal'  width={30} height={20} className='w-auto h-auto'/>
                 </Link>
                 <Link href="/" className="w-8.5 h-5.5 rounded-sm bg-white flex items-center justify-center">
-                  <Image src={visa} alt='visa'/>
+                  <Image src={visa} alt='visa'  width={30} height={20} className='w-auto h-auto'/>
                 </Link>
                 <Link href="/" className="w-8.5 h-5.5 rounded-sm bg-white flex items-center justify-center">
-                  <Image src={master} alt='master'/>
+                  <Image src={master} alt='master'  width={30} height={20} className='w-auto h-auto'/>
                 </Link>
                 <Link href="/" className="w-8.5 h-5.5 rounded-sm bg-white flex items-center justify-center">
-                  <Image src={express} alt='express' className='w-auto h-auto'/>
+                  <Image src={express} alt='express' width={30} height={20} className='w-auto h-auto'/>
                 </Link>
-              </div>
+              </ul>
               <Flex className="items-center justify-center gap-2">
                 <p className="font-medium text-xs text-white/60">Developed by 
                   <Link href="https://github.com/parvez365/" target="_blank" className="ml-1 text-white font-semibold underline">
